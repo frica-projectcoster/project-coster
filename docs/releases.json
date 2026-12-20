@@ -1,0 +1,43 @@
+[
+    {
+        "tag_name":  "v3.0.0",
+        "name":  "PROJECT COSTER Alpha",
+        "body":  "## PROJECT COSTER Alpha：全新的 Roblox 啟動器\nPROJECT COSTER 從這個版本開始改為 Roblox 啟動器，保留原本的介面、主題色與自訂背景。\n這是 Alpha 測試版，剛推出可能還有不穩定的地方，遇到問題歡迎回報！\n**注意：更新後將不再支援 Minecraft。**\n\n## 快速啟動\n- 打開後先出現小視窗：一鍵「啟動 Roblox」，下拉選單可切換帳號、加入上次的遊戲\n- 按「設定」進入完整介面\n\n## 核心功能\n- 自動下載與更新 Roblox：每次啟動前比對官方版本，有新版就自動下載\n- 可設為預設的 Roblox 啟動器：在網頁按「開始遊戲」時，先套用你的設定再啟動\n- 引擎與畫質：FPS 解鎖、渲染引擎（DirectX 11 / Vulkan / OpenGL）、材質品質、抗鋸齒，以及一鍵預設\n\n## 模組\n- 模組資料夾內含完整的 Roblox 原始檔（ClientSettings、content、ExtraContent、PlatformContent），直接修改就會套用\n- 只套用改過的檔案；刪掉就恢復官方原檔，Roblox 更新後也不會消失\n- 快速設定：死亡音效、滑鼠游標、字體、天空盒\n\n## 遊玩體驗\n- 多開 Roblox\n- 顯示目前伺服器的位置與遊玩時間，可複製伺服器連結、重新加入、換伺服器\n- Discord 狀態：顯示正在玩的遊戲\n- 多帳號切換：登入資訊以 Windows 加密保存在本機\n\n## 其他\n- 公告廣播：開發者可以直接發訊息給所有用戶\n- 主控台可即時查看 Roblox 的 Log，並篩選網路與錯誤訊息\n- 設定可以匯出／匯入（不含帳號資料）\n",
+        "draft":  false,
+        "prerelease":  false,
+        "published_at":  "2026-12-20T13:03:31Z",
+        "assets":  [
+                       {
+                           "name":  "PROJECT.COSTER.exe",
+                           "size":  65703299,
+                           "browser_download_url":  "https://github.com/frica-projectcoster/project-coster/releases/download/v3.0.0/PROJECT.COSTER.exe"
+                       }
+                   ]
+    },
+    {
+        "tag_name":  "v2.1.0",
+        "name":  "PROJECT COSTER 正式登場：全新品牌、公告與自動更新",
+        "body":  "## 全新品牌\n- 啟動器正式命名為 PROJECT COSTER，換上新的 logo 與圖示\n- 新增品牌藍、品牌綠主題色\n\n## 新功能\n- 新增「公告」頁面，可以看到每次更新的內容\n- 有新版本時，啟動器上方會跳出通知，按「立即更新」就會自動下載並重新啟動\n- 外觀設定：主題色調色盤、自訂首頁背景圖片\n- 背景圖片可選擇「填滿／完整顯示／延展」，並能拖曳選擇要顯示的部分\n\n## 修正\n- 修正寬螢幕比例的背景圖片被過度裁切的問題\n- 設定檔改為安全寫入，避免意外關閉時設定遺失\n",
+        "draft":  false,
+        "prerelease":  false,
+        "published_at":  "2026-12-20T03:34:11Z",
+        "assets":  [
+                       {
+                           "name":  "PROJECT.COSTER.exe",
+                           "size":  65759596,
+                           "browser_download_url":  "https://github.com/frica-projectcoster/project-coster/releases/download/v2.1.0/PROJECT.COSTER.exe"
+                       }
+                   ]
+    },
+    {
+        "tag_name":  "msg-20261220-205520",
+        "name":  "hello",
+        "body":  "hello",
+        "draft":  false,
+        "prerelease":  true,
+        "published_at":  "2026-12-20T12:55:22Z",
+        "assets":  [
+
+                   ]
+    }
+]

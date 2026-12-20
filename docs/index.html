@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PROJECT COSTER — Roblox 啟動器</title>
+<meta name="description" content="PROJECT COSTER 是免費的 Windows Roblox 啟動器：FPS 解鎖、畫質調整、模組、天空盒、多開、多帳號，一鍵啟動。">
+<meta property="og:title" content="PROJECT COSTER — Roblox 啟動器">
+<meta property="og:description" content="FPS 解鎖、畫質調整、模組、天空盒、多開、多帳號，一鍵啟動。">
+<meta property="og:image" content="assets/shot-home.png">
+<link rel="icon" href="assets/favicon.ico">
+<style>
+  :root {
+    --bg: #0d0e11;
+    --bg2: #121317;
+    --card: #17181d;
+    --line: #26282f;
+    --text: #eef0f3;
+    --muted: #8d929b;
+    --blue: #4a8bf5;
+    --blue2: #2f6fe0;
+    --green: #22b47a;
+    --radius: 16px;
+    --font: "Segoe UI Variable Text", "Segoe UI", "Microsoft JhengHei UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
+    --display: "Segoe UI Variable Display", "Segoe UI", "Microsoft JhengHei UI", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 var(--font); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; text-decoration: none; }
+  img { display: block; max-width: 100%; }
+  .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+  /* ---------- 導覽列 ---------- */
+  nav { position: sticky; top: 0; z-index: 10; background: rgba(13,14,17,.78); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(255,255,255,.06); }
+  nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
+  .brand { display: flex; align-items: center; gap: 10px; font: 700 17px/1 var(--display); letter-spacing: .02em; }
+  .brand img { width: 30px; height: 30px; }
+  nav .links { display: flex; gap: 22px; margin-left: auto; color: var(--muted); font-size: 15px; }
+  nav .links a:hover { color: var(--text); }
+  .btn { display: inline-flex; align-items: center; gap: 10px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: transform .15s, background .15s, box-shadow .15s; border: 0; font-family: inherit; }
+  .btn-primary { background: linear-gradient(135deg, #6aa2ff, var(--blue2)); color: #fff; padding: 15px 26px; font-size: 17px; box-shadow: 0 10px 30px -10px rgba(74,139,245,.7); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px -10px rgba(74,139,245,.85); }
+  .btn-small { padding: 9px 16px; font-size: 14px; }
+  .btn-ghost { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); color: var(--text); padding: 14px 22px; font-size: 16px; }
+  .btn-ghost:hover { background: rgba(255,255,255,.1); }
+  .btn svg { width: 20px; height: 20px; flex: none; }
+
+  /* ---------- 首屏 ---------- */
+  header.hero { position: relative; overflow: hidden; padding: 84px 0 40px; }
+  .hero::before { content: ""; position: absolute; inset: -30% -10% auto; height: 120%; background:
+      radial-gradient(600px 400px at 20% 30%, rgba(74,139,245,.22), transparent 70%),
+      radial-gradient(500px 360px at 85% 10%, rgba(34,180,122,.14), transparent 70%); pointer-events: none; }
+  .hero .wrap { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
+  .badge { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
+    background: rgba(74,139,245,.12); color: #8fb7ff; border: 1px solid rgba(74,139,245,.3); }
+  .badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
+  h1 { font: 800 clamp(40px, 6vw, 68px)/1.04 var(--display); margin: 18px 0 18px; letter-spacing: -.01em; }
+  h1 .accent { background: linear-gradient(120deg, #7fb0ff, var(--blue) 45%, var(--green)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { color: #c4c8cf; font-size: 19px; max-width: 34em; margin: 0 0 30px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .cta-note { color: var(--muted); font-size: 13.5px; margin-top: 14px; }
+  .hero-shots { position: relative; aspect-ratio: 1140 / 780; }
+  .hero-shots .main { position: absolute; inset: 0 0 auto 0; border-radius: 14px; box-shadow: 0 30px 80px -20px rgba(0,0,0,.8); border: 1px solid rgba(255,255,255,.08); }
+  .hero-shots .quick { position: absolute; width: 50%; left: -9%; bottom: -4%; border-radius: 14px; box-shadow: 0 24px 60px -10px rgba(0,0,0,.85); border: 1px solid rgba(255,255,255,.12); }
+
+  /* ---------- 區塊 ---------- */
+  section { padding: 90px 0; }
+  .section-head { max-width: 640px; margin-bottom: 40px; }
+  .eyebrow { color: var(--blue); font-weight: 700; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+  h2 { font: 800 clamp(28px, 4vw, 40px)/1.15 var(--display); margin: 10px 0 12px; }
+  .section-head p { color: var(--muted); margin: 0; font-size: 17px; }
+
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .feature { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; transition: border-color .2s, transform .2s; }
+  .feature:hover { border-color: rgba(74,139,245,.45); transform: translateY(-2px); }
+  .feature .icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: rgba(74,139,245,.12); color: var(--blue); margin-bottom: 16px; }
+  .feature .icon svg { width: 22px; height: 22px; }
+  .feature h3 { margin: 0 0 6px; font-size: 18px; }
+  .feature p { margin: 0; color: var(--muted); font-size: 15px; }
+
+  /* ---------- 截圖 ---------- */
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
+  .tab { padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--muted); font: 600 14.5px var(--font); cursor: pointer; }
+  .tab[aria-selected="true"] { background: rgba(74,139,245,.15); border-color: rgba(74,139,245,.5); color: #a9c8ff; }
+  .shot-frame { background: var(--bg2); border: 1px solid var(--line); border-radius: 20px; padding: clamp(14px, 3vw, 34px); display: grid; place-items: center; min-height: 300px; }
+  .shot-frame img { border-radius: 12px; box-shadow: 0 24px 60px -20px rgba(0,0,0,.8); max-height: 640px; }
+  .shot-caption { text-align: center; color: var(--muted); margin-top: 16px; font-size: 15px; }
+
+  /* ---------- 安裝步驟 ---------- */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: step; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; position: relative; }
+  .step::before { counter-increment: step; content: counter(step); display: grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--blue); color: #fff; font-weight: 800; margin-bottom: 14px; }
+  .step h3 { margin: 0 0 6px; font-size: 18px; }
+  .step p { margin: 0; color: var(--muted); font-size: 15px; }
+  kbd { font: 600 13px var(--font); padding: 2px 7px; border-radius: 6px; background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.12); color: var(--text); }
+
+  /* ---------- 更新紀錄 ---------- */
+  .changelog { display: grid; gap: 16px; }
+  .release { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 28px; }
+  .release-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .tag { padding: 3px 11px; border-radius: 8px; background: rgba(74,139,245,.14); color: #8fb7ff; font-weight: 700; font-size: 13px; }
+  .tag.latest { background: var(--green); color: #06130d; }
+  .tag.msg { background: rgba(255,255,255,.08); color: var(--text); }
+  .release-head h3 { margin: 0; font-size: 20px; }
+  .release-head time { margin-left: auto; color: var(--muted); font-size: 14px; }
+  .release-body h4 { margin: 16px 0 6px; font-size: 16px; }
+  .release-body p { margin: 6px 0; color: #c9cdd4; }
+  .release-body ul { margin: 6px 0; padding-left: 20px; color: #c9cdd4; }
+  .release-body li { margin: 3px 0; }
+  .release-body li::marker { color: var(--blue); }
+  .release-dl { margin-top: 16px; }
+  .loading { color: var(--muted); }
+
+  /* ---------- 常見問題 ---------- */
+  .faq { display: grid; gap: 10px; max-width: 860px; }
+  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 4px 22px; }
+  details[open] { border-color: rgba(74,139,245,.4); }
+  summary { cursor: pointer; padding: 16px 0; font-weight: 600; font-size: 16.5px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--blue); font-size: 22px; line-height: 1; }
+  details[open] summary::after { content: "−"; }
+  details p { margin: 0 0 18px; color: #c4c8cf; }
+
+  /* ---------- 下載區 ---------- */
+  .download-band { text-align: center; background: linear-gradient(135deg, rgba(74,139,245,.16), rgba(34,180,122,.1)); border: 1px solid rgba(74,139,245,.25); border-radius: 24px; padding: 56px 24px; }
+  .download-band img { width: 72px; height: 72px; margin: 0 auto 16px; }
+  .download-band h2 { margin-top: 0; }
+  .download-band p { color: #c4c8cf; margin: 0 auto 26px; max-width: 34em; }
+
+  footer { border-top: 1px solid var(--line); padding: 34px 0 50px; color: var(--muted); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
+  footer a:hover { color: var(--text); }
+
+  @media (max-width: 900px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .hero-shots { margin: 10px 0 30px 8%; }
+    .features, .steps { grid-template-columns: 1fr 1fr; }
+    nav .links { display: none; }
+    nav .btn-small { margin-left: auto; }
+  }
+  @media (max-width: 600px) {
+    .features, .steps { grid-template-columns: 1fr; }
+    section { padding: 64px 0; }
+    .release-head time { margin-left: 0; width: 100%; }
+  }
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute">
+  <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
+</svg>
+
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#"><img src="assets/logo-mark.png" alt="">PROJECT COSTER</a>
+    <div class="links">
+      <a href="#features">功能</a>
+      <a href="#screens">畫面</a>
+      <a href="#install">安裝</a>
+      <a href="#changelog">更新紀錄</a>
+      <a href="#faq">常見問題</a>
+    </div>
+    <a class="btn btn-primary btn-small dl-link" href="https://github.com/frica-projectcoster/project-coster/releases/latest/download/PROJECT.COSTER.exe">
+      <svg><use href="#i-download"/></svg>下載
+    </a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="badge"><span class="dot"></span><span class="ver-badge">Alpha 測試版</span></span>
+      <h1>讓 Roblox<br><span class="accent">照你的方式玩</span></h1>
+      <p class="lead">PROJECT COSTER 是免費的 Windows Roblox 啟動器。解鎖 FPS、調整畫質、換天空和音效、同時開好幾個 Roblox，全部一鍵完成，不用自己改檔案。</p>
+      <div class="cta">
+        <a class="btn btn-primary dl-link" href="https://github.com/frica-projectcoster/project-coster/releases/latest/download/PROJECT.COSTER.exe">
+          <svg><use href="#i-download"/></svg><span class="dl-label">免費下載</span>
+        </a>
+        <a class="btn btn-ghost" href="#changelog">看更新紀錄</a>
+      </div>
+      <div class="cta-note"><span class="dl-meta">Windows 10 / 11 · 免安裝，下載後直接開啟</span></div>
+    </div>
+    <div class="hero-shots">
+      <img class="main" src="assets/shot-home.png" alt="PROJECT COSTER 主畫面" width="1140" height="740">
+      <img class="quick" src="assets/shot-quick.png" alt="快速啟動視窗" width="436" height="290">
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">功能</div>
+      <h2>官方啟動器沒有的，這裡都有</h2>
+      <p>每次啟動前自動檢查 Roblox 更新、套用你的設定，Roblox 更新後設定也不會消失。</p>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+        <h3>FPS 解鎖</h3>
+        <p>突破 60 FPS，可以設成 120、144、240 或無上限，配合你的螢幕更新率。</p>
+      </div>
+      <div class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+        <h3>引擎與畫質</h3>
+        <p>切換 DirectX 11 / Vulkan / OpenGL，調整材質、抗鋸齒、陰影與草地，也有一鍵預設。</p>
+      </div>
+      <div class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.5 19a4.5 4.5 0 1 0-1.3-8.8A6 6 0 0 0 4.5 12 3.5 3.5 0 0 0 6 19z"/></svg></div>
+        <h3>天空盒</h3>
+        <p>選 6 張天空圖就能換掉預設天空，天空包的 .tex 檔直接可用。</p>
+      </div>
+      <div class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7h-9"/><path d="M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/></svg></div>
+        <h3>完整模組資料夾</h3>
+        <p>裡面就是 Roblox 的原始檔，改哪個就套用哪個；死亡音效、游標、字體也能一鍵換。刪掉就恢復原狀。</p>
+      </div>
+      <div class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="13" height="10" rx="2"/><rect x="9" y="11" width="13" height="10" rx="2"/></svg></div>
+        <h3>多開 Roblox</h3>
+        <p>同時開好幾個 Roblox 視窗，搭配多帳號一起掛機或組隊。</p>
+      </div>
+      <div class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+        <h3>多帳號切換</h3>
+        <p>用 Roblox 官方登入頁加入帳號，啟動時選要用哪一個。登入資訊以 Windows 加密只存在你的電腦。</p>
+      </div>
+      <div class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+        <h3>伺服器資訊與換服</h3>
+        <p>看到目前伺服器在哪個城市，可以複製連結給朋友、重新加入，或一鍵換到別的伺服器。</p>
+      </div>
+      <div class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+        <h3>接管網頁啟動</h3>
+        <p>設為預設啟動器後，在 Roblox 網站按「開始遊戲」也會先套用你的設定。</p>
+      </div>
+      <div class="feature">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7 3 7v6c0 5 3.8 8.7 9 10 5.2-1.3 9-5 9-10V7z"/><path d="m9 12 2 2 4-4"/></svg></div>
+        <h3>自動更新與公告</h3>
+        <p>Roblox 和啟動器本身都會自動更新，重要消息直接顯示在啟動器裡。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="screens" style="padding-top: 20px">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">畫面</div>
+      <h2>好看，也好上手</h2>
+      <p>深色介面、自訂主題色和背景圖。打開先是小巧的快速啟動視窗，要調整再進完整設定。</p>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-shot="quick">快速啟動</button>
+      <button class="tab" role="tab" aria-selected="false" data-shot="home">首頁</button>
+      <button class="tab" role="tab" aria-selected="false" data-shot="engine">引擎與畫質</button>
+      <button class="tab" role="tab" aria-selected="false" data-shot="mods">模組</button>
+      <button class="tab" role="tab" aria-selected="false" data-shot="settings">設定</button>
+    </div>
+    <div class="shot-frame"><img id="shot" src="assets/shot-quick.png" alt="快速啟動視窗" style="width:436px"></div>
+    <div class="shot-caption" id="shot-caption">打開就能一鍵啟動，下拉選單可以切換帳號、加入上次的遊戲。</div>
+  </div>
+</section>
+
+<section id="install" style="padding-top: 20px">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">安裝</div>
+      <h2>三步就能開始玩</h2>
+      <p>不需要安裝程式，也不用先裝 .NET，下載的那個檔案就是全部。</p>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <h3>下載</h3>
+        <p>點上面的「免費下載」，取得 <b>PROJECT.COSTER.exe</b>。可以放在任何你喜歡的資料夾。</p>
+      </div>
+      <div class="step">
+        <h3>開啟</h3>
+        <p>第一次開啟如果出現「Windows 已保護您的電腦」，點 <kbd>其他資訊</kbd> → <kbd>仍要執行</kbd>。這是因為程式還沒有數位簽章。</p>
+      </div>
+      <div class="step">
+        <h3>啟動 Roblox</h3>
+        <p>按「啟動 Roblox」，第一次會自動從 Roblox 官方下載遊戲（約 380 MB），之後就是一鍵開玩。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="changelog" style="padding-top: 20px">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">更新紀錄</div>
+      <h2>我們最近更新了什麼</h2>
+      <p>每次發布新版本都會自動出現在這裡，啟動器裡的「公告」頁也看得到。</p>
+    </div>
+    <div class="changelog" id="changelog-list">
+      <p class="loading">正在讀取更新紀錄…</p>
+    </div>
+  </div>
+</section>
+
+<section id="faq" style="padding-top: 20px">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">常見問題</div>
+      <h2>常見問題</h2>
+    </div>
+    <div class="faq">
+      <details>
+        <summary>要錢嗎？</summary>
+        <p>完全免費，沒有廣告。</p>
+      </details>
+      <details>
+        <summary>為什麼叫 Alpha 測試版？</summary>
+        <p>PROJECT COSTER 剛推出，功能還在持續調整，可能會遇到不穩定的地方。有新版本時啟動器會通知你，按一下就能更新。</p>
+      </details>
+      <details>
+        <summary>我的 Roblox 帳號安全嗎？</summary>
+        <p>新增帳號時使用的是 Roblox 官方登入頁，密碼由你自己輸入，PROJECT COSTER 不會看到也不會儲存你的密碼。登入後的憑證以 Windows 加密存在你的電腦上，只會傳送給 roblox.com，匯出設定時也不會包含帳號資料。</p>
+      </details>
+      <details>
+        <summary>支援哪些系統？</summary>
+        <p>目前只支援 Windows 10 和 Windows 11（64 位元）。</p>
+      </details>
+      <details>
+        <summary>為什麼有些 FFlag 沒有效果？</summary>
+        <p>Roblox 現在只接受白名單內的 FFlag。啟動器內建的選項都是常用的白名單項目，但 Roblox 隨時可能調整，自訂的 FFlag 不一定會生效。</p>
+      </details>
+      <details>
+        <summary>天空換了卻沒變？</summary>
+        <p>只有使用 Roblox 預設天空的遊戲會變；遊戲本身設定了天空的話，不會被替換。另外，材質品質設太低時天空也會變模糊。</p>
+      </details>
+      <details>
+        <summary>資料存在哪裡？要怎麼移除？</summary>
+        <p>所有資料都在 <b>%USERPROFILE%\.projectcoster</b> 資料夾（設定、Roblox 遊戲檔、模組）。如果有開「設為預設的 Roblox 啟動器」，先在設定頁關掉，再刪除 exe 和這個資料夾就完全移除了。</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top: 20px">
+  <div class="wrap">
+    <div class="download-band">
+      <img src="assets/logo-mark.png" alt="">
+      <h2>準備好了嗎？</h2>
+      <p>下載 PROJECT COSTER，給你的 Roblox 一點升級。</p>
+      <a class="btn btn-primary dl-link" href="https://github.com/frica-projectcoster/project-coster/releases/latest/download/PROJECT.COSTER.exe">
+        <svg><use href="#i-download"/></svg><span class="dl-label">免費下載</span>
+      </a>
+      <div class="cta-note"><span class="dl-meta">Windows 10 / 11 · 免安裝，下載後直接開啟</span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 PROJECT COSTER · PROJECT COSTER 是獨立的第三方工具，與 Roblox Corporation 沒有任何關係。Roblox 是 Roblox Corporation 的商標。</div>
+    <div><a href="https://github.com/frica-projectcoster/project-coster/releases">所有版本</a></div>
+  </div>
+</footer>
+
+<script>
+  const REPO = "frica-projectcoster/project-coster";
+
+  // ---------- 截圖分頁 ----------
+  const shots = {
+    quick:    { w: 436,  alt: "快速啟動視窗", cap: "打開就能一鍵啟動，下拉選單可以切換帳號、加入上次的遊戲。" },
+    home:     { w: 1140, alt: "首頁",         cap: "首頁：輸入網址或 Place ID 直接加入遊戲，遊戲中會顯示伺服器資訊。" },
+    engine:   { w: 1140, alt: "引擎與畫質",   cap: "引擎與畫質：不用查 FFlag 代碼，用選的就好。" },
+    mods:     { w: 1140, alt: "模組",         cap: "模組：音效、游標、字體、天空盒，或直接修改完整的 Roblox 原始檔。" },
+    settings: { w: 1140, alt: "設定",         cap: "設定：主題色、背景圖、多開、預設啟動器等等。" },
+  };
+  document.querySelectorAll(".tab").forEach(tab => tab.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t === tab));
+    const s = shots[tab.dataset.shot], img = document.getElementById("shot");
+    img.src = `assets/shot-${tab.dataset.shot}.png`; img.alt = s.alt; img.style.width = s.w + "px";
+    document.getElementById("shot-caption").textContent = s.cap;
+  }));
+
+  // ---------- 簡易 Markdown（跟啟動器的公告頁一樣：# 標題、- 清單、**粗體**） ----------
+  const esc = s => s.replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  const inline = s => esc(s).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/`(.+?)`/g, "<code>$1</code>");
+  function markdown(text) {
+    let html = "", inList = false;
+    for (const raw of text.replace(/\r/g, "").split("\n")) {
+      const t = raw.trim();
+      const isItem = /^[-*+] /.test(t);
+      if (inList && !isItem) { html += "</ul>"; inList = false; }
+      if (!t) continue;
+      if (t.startsWith("#")) html += `<h4>${inline(t.replace(/^#+\s*/, ""))}</h4>`;
+      else if (isItem) { if (!inList) { html += "<ul>"; inList = true; } html += `<li>${inline(t.slice(2))}</li>`; }
+      else html += `<p>${inline(t)}</p>`;
+    }
+    return html + (inList ? "</ul>" : "");
+  }
+  const fmtDate = d => new Date(d).toLocaleDateString("zh-TW", { year: "numeric", month: "long", day: "numeric" });
+  const fmtSize = b => (b / 1048576).toFixed(1) + " MB";
+
+  // ---------- 從 GitHub 讀取版本與公告 ----------
+  async function loadReleases() {
+    const list = document.getElementById("changelog-list");
+    try {
+      // 先讀 GitHub 即時資料；讀不到（例如超過次數限制）就用網站裡的備份 releases.json
+      let data;
+      try {
+        const res = await fetch(`https://api.github.com/repos/${REPO}/releases?per_page=30`, { headers: { Accept: "application/vnd.github+json" } });
+        if (!res.ok) throw new Error(res.status);
+        data = await res.json();
+      } catch {
+        const res = await fetch("releases.json");
+        if (!res.ok) throw new Error(res.status);
+        data = await res.json();
+      }
+      renderReleases(data);
+    } catch (e) {
+      list.innerHTML = `<p class="loading">暫時無法讀取更新紀錄，請到 <a href="https://github.com/${REPO}/releases" style="color:var(--blue)">GitHub 版本頁面</a> 查看。</p>`;
+    }
+  }
+
+  function renderReleases(data) {
+    const list = document.getElementById("changelog-list");
+    {
+      const releases = data.filter(r => !r.draft);
+      const versions = releases.filter(r => /^v?\d+\.\d+/.test(r.tag_name) && !r.prerelease);
+      const latest = versions[0];
+
+      // 下載按鈕顯示最新版本與大小
+      if (latest) {
+        const exe = latest.assets.find(a => a.name.toLowerCase().endsWith(".exe"));
+        document.querySelectorAll(".dl-label").forEach(el => el.textContent = `免費下載 ${latest.tag_name}`);
+        if (exe) {
+          document.querySelectorAll(".dl-link").forEach(a => a.href = exe.browser_download_url);
+          document.querySelectorAll(".dl-meta").forEach(el => el.textContent = `Windows 10 / 11 · ${fmtSize(exe.size)} · 免安裝，下載後直接開啟`);
+        }
+      }
+
+      // 更新紀錄（版本與廣播公告依時間排列）
+      const items = releases.filter(r => /^v?\d+\.\d+/.test(r.tag_name) || r.tag_name.startsWith("msg-"))
+        .sort((a, b) => new Date(b.published_at) - new Date(a.published_at));
+      if (!items.length) { list.innerHTML = `<p class="loading">目前還沒有更新紀錄。</p>`; return; }
+      list.innerHTML = items.map(r => {
+        const isMsg = r.tag_name.startsWith("msg-");
+        const isLatest = r === latest;
+        const exe = r.assets.find(a => a.name.toLowerCase().endsWith(".exe"));
+        const tag = isMsg ? `<span class="tag msg">公告</span>` : `<span class="tag">${esc(r.tag_name)}</span>`;
+        const badge = isLatest ? `<span class="tag latest">最新版本</span>` : "";
+        const body = (r.body || "").trim();
+        const showBody = body && body !== (r.name || "").trim();
+        return `<article class="release">
+          <div class="release-head">${tag}${badge}<h3>${esc(r.name || r.tag_name)}</h3><time>${fmtDate(r.published_at)}</time></div>
+          ${showBody ? `<div class="release-body">${markdown(body)}</div>` : ""}
+          ${isLatest && exe ? `<div class="release-dl"><a class="btn btn-ghost btn-small" href="${esc(exe.browser_download_url)}"><svg><use href="#i-download"/></svg>下載 ${esc(r.tag_name)}（${fmtSize(exe.size)}）</a></div>` : ""}
+        </article>`;
+      }).join("");
+    }
+  }
+  loadReleases();
+</script>
+</body>
+</html>
