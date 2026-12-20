@@ -38,6 +38,10 @@
   .brand img { width: 30px; height: 30px; }
   nav .links { display: flex; gap: 22px; margin-left: auto; color: var(--muted); font-size: 15px; }
   nav .links a:hover { color: var(--text); }
+  .lang-btn { margin-left: 4px; padding: 8px 13px; border-radius: 10px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.05);
+    color: var(--text); font: 700 13.5px var(--font); cursor: pointer; letter-spacing: .02em; }
+  .lang-btn:hover { background: rgba(255,255,255,.1); border-color: rgba(74,139,245,.5); }
+  .notes-lang { color: var(--muted); font-size: 13.5px; margin: 0 0 14px; }
   .btn { display: inline-flex; align-items: center; gap: 10px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: transform .15s, background .15s, box-shadow .15s; border: 0; font-family: inherit; }
   .btn-primary { background: linear-gradient(135deg, #6aa2ff, var(--blue2)); color: #fff; padding: 15px 26px; font-size: 17px; box-shadow: 0 10px 30px -10px rgba(74,139,245,.7); }
   .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px -10px rgba(74,139,245,.85); }
@@ -138,7 +142,8 @@
     .hero-shots { margin: 10px 0 30px 8%; }
     .features, .steps { grid-template-columns: 1fr 1fr; }
     nav .links { display: none; }
-    nav .btn-small { margin-left: auto; }
+    .lang-btn { margin-left: auto; }
+    nav .btn-small { margin-left: 8px; }
   }
   @media (max-width: 600px) {
     .features, .steps { grid-template-columns: 1fr; }
@@ -163,8 +168,9 @@
       <a href="#changelog">更新紀錄</a>
       <a href="#faq">常見問題</a>
     </div>
+    <button class="lang-btn" id="lang-btn" type="button" aria-label="Switch language">EN</button>
     <a class="btn btn-primary btn-small dl-link" href="https://github.com/frica-projectcoster/project-coster/releases/latest/download/PROJECT.COSTER.exe">
-      <svg><use href="#i-download"/></svg>下載
+      <svg><use href="#i-download"/></svg><span class="i18n">下載</span>
     </a>
   </div>
 </nav>
@@ -372,20 +378,198 @@
 <script>
   const REPO = "frica-projectcoster/project-coster";
 
+  // =================== 語言（中文 / English） ===================
+  // 頁面上的中文就是「鍵」，這裡是對應的英文。改中文時記得一起改這裡的鍵。
+  const EN = {
+    "功能": "Features",
+    "畫面": "Screens",
+    "安裝": "Install",
+    "更新紀錄": "Changelog",
+    "常見問題": "FAQ",
+    "下載": "Download",
+    "Alpha 測試版": "Alpha",
+    '讓 Roblox<br><span class="accent">照你的方式玩</span>': 'Play Roblox<br><span class="accent">your way</span>',
+    "PROJECT COSTER 是免費的 Windows Roblox 啟動器。解鎖 FPS、調整畫質、換天空和音效、同時開好幾個 Roblox，全部一鍵完成，不用自己改檔案。":
+      "PROJECT COSTER is a free Roblox launcher for Windows. Unlock FPS, tweak graphics, swap the sky and sounds, run multiple Roblox windows — all in one click, no file editing required.",
+    "看更新紀錄": "See what's new",
+    "官方啟動器沒有的，這裡都有": "Everything the official launcher doesn't do",
+    "每次啟動前自動檢查 Roblox 更新、套用你的設定，Roblox 更新後設定也不會消失。":
+      "Before every launch it checks for Roblox updates and applies your settings — and your settings survive Roblox updates.",
+    "FPS 解鎖": "FPS unlocker",
+    "突破 60 FPS，可以設成 120、144、240 或無上限，配合你的螢幕更新率。":
+      "Go beyond 60 FPS — set 120, 144, 240 or unlimited to match your monitor's refresh rate.",
+    "引擎與畫質": "Engine & graphics",
+    "切換 DirectX 11 / Vulkan / OpenGL，調整材質、抗鋸齒、陰影與草地，也有一鍵預設。":
+      "Switch between DirectX 11 / Vulkan / OpenGL, adjust textures, anti-aliasing, shadows and grass, or use one-click presets.",
+    "天空盒": "Skybox",
+    "選 6 張天空圖就能換掉預設天空，天空包的 .tex 檔直接可用。":
+      "Pick 6 sky images to replace the default sky. Skybox packs with .tex files work as-is.",
+    "完整模組資料夾": "Full mods folder",
+    "裡面就是 Roblox 的原始檔，改哪個就套用哪個；死亡音效、游標、字體也能一鍵換。刪掉就恢復原狀。":
+      "It contains the original Roblox files — whatever you change gets applied. Death sound, cursor and font are one click away. Delete a file to restore it.",
+    "多開 Roblox": "Multi-instance",
+    "同時開好幾個 Roblox 視窗，搭配多帳號一起掛機或組隊。":
+      "Run several Roblox windows at once — great with multiple accounts for AFK or teaming up.",
+    "多帳號切換": "Multiple accounts",
+    "用 Roblox 官方登入頁加入帳號，啟動時選要用哪一個。登入資訊以 Windows 加密只存在你的電腦。":
+      "Add accounts through the official Roblox login page and pick one when you launch. Login data is encrypted with Windows and stays on your PC.",
+    "伺服器資訊與換服": "Server info & server hop",
+    "看到目前伺服器在哪個城市，可以複製連結給朋友、重新加入，或一鍵換到別的伺服器。":
+      "See which city your server is in, copy a link for friends, rejoin, or hop to another server in one click.",
+    "接管網頁啟動": "Launch from the website",
+    "設為預設啟動器後，在 Roblox 網站按「開始遊戲」也會先套用你的設定。":
+      "Set it as your default launcher and clicking \"Play\" on the Roblox website will apply your settings too.",
+    "自動更新與公告": "Auto-updates & announcements",
+    "Roblox 和啟動器本身都會自動更新，重要消息直接顯示在啟動器裡。":
+      "Both Roblox and the launcher update automatically, and important news shows up right in the launcher.",
+    "好看，也好上手": "Good-looking and easy to use",
+    "深色介面、自訂主題色和背景圖。打開先是小巧的快速啟動視窗，要調整再進完整設定。":
+      "A dark interface with custom accent colors and backgrounds. It opens as a compact quick-launch window — dive into the full settings when you need them.",
+    "快速啟動": "Quick launch",
+    "首頁": "Home",
+    "模組": "Mods",
+    "設定": "Settings",
+    "三步就能開始玩": "Up and running in three steps",
+    "不需要安裝程式，也不用先裝 .NET，下載的那個檔案就是全部。":
+      "No installer and no .NET required — the file you download is all there is.",
+    "點上面的「免費下載」，取得 <b>PROJECT.COSTER.exe</b>。可以放在任何你喜歡的資料夾。":
+      "Click \"Free download\" above to get <b>PROJECT.COSTER.exe</b>. Put it in any folder you like.",
+    "開啟": "Open",
+    "第一次開啟如果出現「Windows 已保護您的電腦」，點 <kbd>其他資訊</kbd> → <kbd>仍要執行</kbd>。這是因為程式還沒有數位簽章。":
+      "If \"Windows protected your PC\" appears the first time, click <kbd>More info</kbd> → <kbd>Run anyway</kbd>. This happens because the app isn't code-signed yet.",
+    "啟動 Roblox": "Launch Roblox",
+    "按「啟動 Roblox」，第一次會自動從 Roblox 官方下載遊戲（約 380 MB），之後就是一鍵開玩。":
+      "Click \"Launch Roblox\". The first time, it downloads the game from Roblox's official servers (about 380 MB); after that it's one click to play.",
+    "我們最近更新了什麼": "What we've been working on",
+    "每次發布新版本都會自動出現在這裡，啟動器裡的「公告」頁也看得到。":
+      "Every new release shows up here automatically, and on the launcher's News page too.",
+    "正在讀取更新紀錄…": "Loading changelog…",
+    "要錢嗎？": "Does it cost anything?",
+    "完全免費，沒有廣告。": "It's completely free, with no ads.",
+    "為什麼叫 Alpha 測試版？": "Why is it called Alpha?",
+    "PROJECT COSTER 剛推出，功能還在持續調整，可能會遇到不穩定的地方。有新版本時啟動器會通知你，按一下就能更新。":
+      "PROJECT COSTER has just launched and features are still being refined, so you may run into rough edges. The launcher tells you when a new version is out — one click to update.",
+    "我的 Roblox 帳號安全嗎？": "Is my Roblox account safe?",
+    "新增帳號時使用的是 Roblox 官方登入頁，密碼由你自己輸入，PROJECT COSTER 不會看到也不會儲存你的密碼。登入後的憑證以 Windows 加密存在你的電腦上，只會傳送給 roblox.com，匯出設定時也不會包含帳號資料。":
+      "Accounts are added through the official Roblox login page — you type your password yourself, and PROJECT COSTER never sees or stores it. The login token is encrypted with Windows, stored on your PC, sent only to roblox.com, and never included when you export settings.",
+    "支援哪些系統？": "Which systems are supported?",
+    "目前只支援 Windows 10 和 Windows 11（64 位元）。": "Windows 10 and Windows 11 (64-bit) only, for now.",
+    "為什麼有些 FFlag 沒有效果？": "Why don't some FFlags work?",
+    "Roblox 現在只接受白名單內的 FFlag。啟動器內建的選項都是常用的白名單項目，但 Roblox 隨時可能調整，自訂的 FFlag 不一定會生效。":
+      "Roblox now only accepts allowlisted FFlags. The built-in options use common allowlisted flags, but Roblox can change the list at any time, so custom FFlags may not take effect.",
+    "天空換了卻沒變？": "I changed the sky but nothing happened?",
+    "只有使用 Roblox 預設天空的遊戲會變；遊戲本身設定了天空的話，不會被替換。另外，材質品質設太低時天空也會變模糊。":
+      "Only games that use Roblox's default sky are affected; games with their own sky won't change. A very low texture quality also makes the sky blurry.",
+    "資料存在哪裡？要怎麼移除？": "Where is data stored, and how do I uninstall?",
+    "所有資料都在 <b>%USERPROFILE%\\.projectcoster</b> 資料夾（設定、Roblox 遊戲檔、模組）。如果有開「設為預設的 Roblox 啟動器」，先在設定頁關掉，再刪除 exe 和這個資料夾就完全移除了。":
+      "Everything lives in the <b>%USERPROFILE%\\.projectcoster</b> folder (settings, Roblox game files, mods). If you enabled \"Set as default Roblox launcher\", turn it off in Settings first, then delete the exe and that folder.",
+    "準備好了嗎？": "Ready to play?",
+    "下載 PROJECT COSTER，給你的 Roblox 一點升級。": "Download PROJECT COSTER and give your Roblox an upgrade.",
+    "© 2026 PROJECT COSTER · PROJECT COSTER 是獨立的第三方工具，與 Roblox Corporation 沒有任何關係。Roblox 是 Roblox Corporation 的商標。":
+      "© 2026 PROJECT COSTER · PROJECT COSTER is an independent third-party tool and is not affiliated with Roblox Corporation. Roblox is a trademark of Roblox Corporation.",
+    "所有版本": "All releases",
+  };
+
+  // 動態產生的文字
+  const T = {
+    zh: {
+      title: "PROJECT COSTER — Roblox 啟動器",
+      desc: "PROJECT COSTER 是免費的 Windows Roblox 啟動器：FPS 解鎖、畫質調整、模組、天空盒、多開、多帳號，一鍵啟動。",
+      freeDownload: v => v ? `免費下載 ${v}` : "免費下載",
+      meta: size => size ? `Windows 10 / 11 · ${size} · 免安裝，下載後直接開啟` : "Windows 10 / 11 · 免安裝，下載後直接開啟",
+      notice: "公告", latest: "最新版本",
+      downloadVer: (v, size) => `下載 ${v}（${size}）`,
+      empty: "目前還沒有更新紀錄。",
+      error: `暫時無法讀取更新紀錄，請到 <a href="https://github.com/${REPO}/releases" style="color:var(--blue)">GitHub 版本頁面</a> 查看。`,
+      notesLang: "",
+      dateLocale: "zh-TW",
+      alts: { main: "PROJECT COSTER 主畫面", quick: "快速啟動視窗", home: "首頁", engine: "引擎與畫質", mods: "模組", settings: "設定" },
+      captions: {
+        quick: "打開就能一鍵啟動，下拉選單可以切換帳號、加入上次的遊戲。",
+        home: "首頁：輸入網址或 Place ID 直接加入遊戲，遊戲中會顯示伺服器資訊。",
+        engine: "引擎與畫質：不用查 FFlag 代碼，用選的就好。",
+        mods: "模組：音效、游標、字體、天空盒，或直接修改完整的 Roblox 原始檔。",
+        settings: "設定：主題色、背景圖、多開、預設啟動器等等。",
+      },
+      switchTo: "EN",
+    },
+    en: {
+      title: "PROJECT COSTER — Roblox Launcher",
+      desc: "PROJECT COSTER is a free Roblox launcher for Windows: FPS unlocker, graphics settings, mods, skyboxes, multi-instance and multiple accounts — one click to play.",
+      freeDownload: v => v ? `Free download ${v}` : "Free download",
+      meta: size => size ? `Windows 10 / 11 · ${size} · No install — just download and run` : "Windows 10 / 11 · No install — just download and run",
+      notice: "Notice", latest: "Latest",
+      downloadVer: (v, size) => `Download ${v} (${size})`,
+      empty: "No releases yet.",
+      error: `Couldn't load the changelog right now. See the <a href="https://github.com/${REPO}/releases" style="color:var(--blue)">GitHub releases page</a>.`,
+      notesLang: "Release notes are written in Chinese.",
+      dateLocale: "en-US",
+      alts: { main: "PROJECT COSTER home screen", quick: "Quick-launch window", home: "Home", engine: "Engine & graphics", mods: "Mods", settings: "Settings" },
+      captions: {
+        quick: "One click to launch. Use the dropdown to switch accounts or rejoin your last game.",
+        home: "Home: paste a game link or Place ID to join directly; server info appears while you play.",
+        engine: "Engine & graphics: no FFlag codes to look up — just pick from the options.",
+        mods: "Mods: sounds, cursor, font, skybox — or edit the complete original Roblox files.",
+        settings: "Settings: accent color, background image, multi-instance, default launcher and more.",
+      },
+      switchTo: "中文",
+    },
+  };
+
+  const I18N_SELECTOR = [
+    "nav .links a", ".i18n", ".ver-badge", "h1", ".lead", ".cta .btn-ghost", ".eyebrow", ".section-head h2", ".section-head p",
+    ".feature h3", ".feature p", ".tab", ".step h3", ".step p", "summary", "details p", ".download-band h2", ".download-band p",
+    "footer .wrap > div:first-child", "footer a", "#changelog-list .loading",
+  ].join(",");
+  // 記住每個元素原本的中文
+  document.querySelectorAll(I18N_SELECTOR).forEach(el => el.dataset.zh = el.innerHTML.trim());
+
+  let lang = (() => {
+    const q = new URLSearchParams(location.search).get("lang");
+    if (q === "en" || q === "zh") return q;
+    try { const s = localStorage.getItem("lang"); if (s === "en" || s === "zh") return s; } catch {}
+    return /^zh/i.test(navigator.language || "") ? "zh" : "en";
+  })();
+  let latestInfo = null;   // { tag, size }
+  let releaseData = null;
+  let currentShot = "quick";
+
+  function applyLang() {
+    const t = T[lang];
+    document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+    document.title = t.title;
+    document.querySelector('meta[name="description"]').content = t.desc;
+    document.querySelectorAll(I18N_SELECTOR).forEach(el => {
+      const zh = el.dataset.zh;
+      if (zh == null) return;
+      el.innerHTML = lang === "en" ? (EN[zh] ?? zh) : zh;
+    });
+    document.getElementById("lang-btn").textContent = t.switchTo;
+    document.querySelector(".hero-shots .main").alt = t.alts.main;
+    document.querySelector(".hero-shots .quick").alt = t.alts.quick;
+    document.querySelectorAll(".shot-frame img").forEach(img => img.alt = t.alts[img.dataset.shot]);
+    document.getElementById("shot-caption").textContent = t.captions[currentShot];
+    document.querySelectorAll(".dl-label").forEach(el => el.textContent = t.freeDownload(latestInfo?.tag));
+    document.querySelectorAll(".dl-meta").forEach(el => el.textContent = t.meta(latestInfo?.size));
+    if (releaseData) renderReleases(releaseData);
+  }
+
+  document.getElementById("lang-btn").addEventListener("click", () => {
+    lang = lang === "zh" ? "en" : "zh";
+    try { localStorage.setItem("lang", lang); } catch {}
+    const url = new URL(location.href);
+    url.searchParams.set("lang", lang);
+    history.replaceState(null, "", url);
+    applyLang();
+  });
+
   // ---------- 截圖分頁 ----------
   // 五張截圖一開始就全部載入，切換分頁只是顯示／隱藏
-  const captions = {
-    quick:    "打開就能一鍵啟動，下拉選單可以切換帳號、加入上次的遊戲。",
-    home:     "首頁：輸入網址或 Place ID 直接加入遊戲，遊戲中會顯示伺服器資訊。",
-    engine:   "引擎與畫質：不用查 FFlag 代碼，用選的就好。",
-    mods:     "模組：音效、游標、字體、天空盒，或直接修改完整的 Roblox 原始檔。",
-    settings: "設定：主題色、背景圖、多開、預設啟動器等等。",
-  };
   document.querySelectorAll(".tab").forEach(tab => tab.addEventListener("click", () => {
-    const key = tab.dataset.shot;
+    currentShot = tab.dataset.shot;
     document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t === tab));
-    document.querySelectorAll(".shot-frame img").forEach(img => img.hidden = img.dataset.shot !== key);
-    document.getElementById("shot-caption").textContent = captions[key];
+    document.querySelectorAll(".shot-frame img").forEach(img => img.hidden = img.dataset.shot !== currentShot);
+    document.getElementById("shot-caption").textContent = T[lang].captions[currentShot];
   }));
 
   // ---------- 簡易 Markdown（跟啟動器的公告頁一樣：# 標題、- 清單、**粗體**） ----------
@@ -404,7 +588,7 @@
     }
     return html + (inList ? "</ul>" : "");
   }
-  const fmtDate = d => new Date(d).toLocaleDateString("zh-TW", { year: "numeric", month: "long", day: "numeric" });
+  const fmtDate = d => new Date(d).toLocaleDateString(T[lang].dateLocale, { year: "numeric", month: "long", day: "numeric" });
   const fmtSize = b => (b / 1048576).toFixed(1) + " MB";
 
   // ---------- 從 GitHub 讀取版本與公告 ----------
@@ -422,49 +606,52 @@
         if (!res.ok) throw new Error(res.status);
         data = await res.json();
       }
+      releaseData = data;
       renderReleases(data);
     } catch (e) {
-      list.innerHTML = `<p class="loading">暫時無法讀取更新紀錄，請到 <a href="https://github.com/${REPO}/releases" style="color:var(--blue)">GitHub 版本頁面</a> 查看。</p>`;
+      list.innerHTML = `<p class="loading">${T[lang].error}</p>`;
     }
   }
 
   function renderReleases(data) {
+    const t = T[lang];
     const list = document.getElementById("changelog-list");
-    {
-      const releases = data.filter(r => !r.draft);
-      const versions = releases.filter(r => /^v?\d+\.\d+/.test(r.tag_name) && !r.prerelease);
-      const latest = versions[0];
+    const releases = data.filter(r => !r.draft);
+    const versions = releases.filter(r => /^v?\d+\.\d+/.test(r.tag_name) && !r.prerelease);
+    const latest = versions[0];
 
-      // 下載按鈕顯示最新版本與大小
-      if (latest) {
-        const exe = latest.assets.find(a => a.name.toLowerCase().endsWith(".exe"));
-        document.querySelectorAll(".dl-label").forEach(el => el.textContent = `免費下載 ${latest.tag_name}`);
-        if (exe) {
-          document.querySelectorAll(".dl-link").forEach(a => a.href = exe.browser_download_url);
-          document.querySelectorAll(".dl-meta").forEach(el => el.textContent = `Windows 10 / 11 · ${fmtSize(exe.size)} · 免安裝，下載後直接開啟`);
-        }
+    // 下載按鈕顯示最新版本與大小
+    if (latest) {
+      const exe = latest.assets.find(a => a.name.toLowerCase().endsWith(".exe"));
+      latestInfo = { tag: latest.tag_name, size: exe ? fmtSize(exe.size) : null };
+      document.querySelectorAll(".dl-label").forEach(el => el.textContent = t.freeDownload(latestInfo.tag));
+      if (exe) {
+        document.querySelectorAll(".dl-link").forEach(a => a.href = exe.browser_download_url);
+        document.querySelectorAll(".dl-meta").forEach(el => el.textContent = t.meta(latestInfo.size));
       }
-
-      // 更新紀錄（版本與廣播公告依時間排列）
-      const items = releases.filter(r => /^v?\d+\.\d+/.test(r.tag_name) || r.tag_name.startsWith("msg-"))
-        .sort((a, b) => new Date(b.published_at) - new Date(a.published_at));
-      if (!items.length) { list.innerHTML = `<p class="loading">目前還沒有更新紀錄。</p>`; return; }
-      list.innerHTML = items.map(r => {
-        const isMsg = r.tag_name.startsWith("msg-");
-        const isLatest = r === latest;
-        const exe = r.assets.find(a => a.name.toLowerCase().endsWith(".exe"));
-        const tag = isMsg ? `<span class="tag msg">公告</span>` : `<span class="tag">${esc(r.tag_name)}</span>`;
-        const badge = isLatest ? `<span class="tag latest">最新版本</span>` : "";
-        const body = (r.body || "").trim();
-        const showBody = body && body !== (r.name || "").trim();
-        return `<article class="release">
-          <div class="release-head">${tag}${badge}<h3>${esc(r.name || r.tag_name)}</h3><time>${fmtDate(r.published_at)}</time></div>
-          ${showBody ? `<div class="release-body">${markdown(body)}</div>` : ""}
-          ${isLatest && exe ? `<div class="release-dl"><a class="btn btn-ghost btn-small" href="${esc(exe.browser_download_url)}"><svg><use href="#i-download"/></svg>下載 ${esc(r.tag_name)}（${fmtSize(exe.size)}）</a></div>` : ""}
-        </article>`;
-      }).join("");
     }
+
+    // 更新紀錄（版本與廣播公告依時間排列）
+    const items = releases.filter(r => /^v?\d+\.\d+/.test(r.tag_name) || r.tag_name.startsWith("msg-"))
+      .sort((a, b) => new Date(b.published_at) - new Date(a.published_at));
+    if (!items.length) { list.innerHTML = `<p class="loading">${t.empty}</p>`; return; }
+    list.innerHTML = (t.notesLang ? `<p class="notes-lang">${t.notesLang}</p>` : "") + items.map(r => {
+      const isMsg = r.tag_name.startsWith("msg-");
+      const isLatest = r === latest;
+      const exe = r.assets.find(a => a.name.toLowerCase().endsWith(".exe"));
+      const tag = isMsg ? `<span class="tag msg">${t.notice}</span>` : `<span class="tag">${esc(r.tag_name)}</span>`;
+      const badge = isLatest ? `<span class="tag latest">${t.latest}</span>` : "";
+      const body = (r.body || "").trim();
+      const showBody = body && body !== (r.name || "").trim();
+      return `<article class="release">
+        <div class="release-head">${tag}${badge}<h3>${esc(r.name || r.tag_name)}</h3><time>${fmtDate(r.published_at)}</time></div>
+        ${showBody ? `<div class="release-body">${markdown(body)}</div>` : ""}
+        ${isLatest && exe ? `<div class="release-dl"><a class="btn btn-ghost btn-small" href="${esc(exe.browser_download_url)}"><svg><use href="#i-download"/></svg>${t.downloadVer(esc(r.tag_name), fmtSize(exe.size))}</a></div>` : ""}
+      </article>`;
+    }).join("");
   }
+
+  applyLang();
   loadReleases();
 </script>
 </body>
