@@ -45,7 +45,7 @@
   .nav-discord svg { width: 18px; height: 18px; }
   .lang-btn:hover { background: rgba(255,255,255,.1); border-color: rgba(74,139,245,.5); }
   .notes-lang { color: var(--muted); font-size: 13.5px; margin: 0 0 14px; }
-  .btn { display: inline-flex; align-items: center; gap: 10px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: transform .15s, background .15s, box-shadow .15s; border: 0; font-family: inherit; }
+  .btn { white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: transform .15s, background .15s, box-shadow .15s; border: 0; font-family: inherit; }
   .btn-primary { background: linear-gradient(135deg, #6aa2ff, var(--blue2)); color: #fff; padding: 15px 26px; font-size: 17px; box-shadow: 0 10px 30px -10px rgba(74,139,245,.7); }
   .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px -10px rgba(74,139,245,.85); }
   .btn-small { padding: 9px 16px; font-size: 14px; }
@@ -106,7 +106,22 @@
   /* ---------- 更新紀錄 ---------- */
   .changelog { display: grid; gap: 16px; }
   .release { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px 28px; }
-  .release-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin-bottom: 8px; }
+  .release-head { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+  /* 捲簾門：點標題展開／收起內容 */
+  .release-toggle { all: unset; display: flex; align-items: center; gap: 16px; width: 100%; cursor: pointer; box-sizing: border-box; }
+  .release-toggle .release-head { flex: 1; min-width: 0; }
+  .release-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: 6px; border-radius: 8px; }
+  .fold-hint { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-size: 13px; white-space: nowrap; flex: none; }
+  .fold-hint svg { width: 18px; height: 18px; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+  .release.open .fold-hint svg { transform: rotate(180deg); }
+  .release-toggle:hover .fold-hint { color: var(--text); }
+  .release-fold { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .55s cubic-bezier(.2,.8,.2,1); }
+  .release.open .release-fold { grid-template-rows: 1fr; }
+  .release-fold > .fold-inner { overflow: hidden; min-height: 0; }
+  .release-fold .fold-inner > :first-child { margin-top: 14px; }
+  .release .fold-inner { opacity: 0; transform: translateY(-8px); transition: opacity .35s ease, transform .45s ease; }
+  .release.open .fold-inner { opacity: 1; transform: none; transition-delay: .08s; }
+  .release:has(.release-toggle:hover) { border-color: rgba(74,139,245,.35); }
   .tag { padding: 3px 11px; border-radius: 8px; background: rgba(74,139,245,.14); color: #8fb7ff; font-weight: 700; font-size: 13px; }
   .tag.latest { background: var(--green); color: #06130d; }
   .tag.msg { background: rgba(255,255,255,.08); color: var(--text); }
@@ -160,6 +175,7 @@
 
 <svg width="0" height="0" style="position:absolute">
   <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></symbol>
+  <symbol id="i-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
 </svg>
 
@@ -487,7 +503,7 @@
       desc: "PROJECT COSTER 是免費的 Windows Roblox 啟動器：FPS 解鎖、畫質調整、模組、天空盒、多開、多帳號，一鍵啟動。",
       freeDownload: v => v ? `免費下載 ${v}` : "免費下載",
       meta: size => size ? `Windows 10 / 11 · ${size} · 免安裝，下載後直接開啟` : "Windows 10 / 11 · 免安裝，下載後直接開啟",
-      notice: "公告", latest: "最新版本",
+      notice: "公告", latest: "最新版本", expand: "展開", collapse: "收起",
       downloadVer: (v, size) => `下載 ${v}（${size}）`,
       empty: "目前還沒有更新紀錄。",
       error: `暫時無法讀取更新紀錄，請到 <a href="https://github.com/${REPO}/releases" style="color:var(--blue)">GitHub 版本頁面</a> 查看。`,
@@ -508,7 +524,7 @@
       desc: "PROJECT COSTER is a free Roblox launcher for Windows: FPS unlocker, graphics settings, mods, skyboxes, multi-instance and multiple accounts — one click to play.",
       freeDownload: v => v ? `Free download ${v}` : "Free download",
       meta: size => size ? `Windows 10 / 11 · ${size} · No install — just download and run` : "Windows 10 / 11 · No install — just download and run",
-      notice: "Notice", latest: "Latest",
+      notice: "Notice", latest: "Latest", expand: "Show", collapse: "Hide",
       downloadVer: (v, size) => `Download ${v} (${size})`,
       empty: "No releases yet.",
       error: `Couldn't load the changelog right now. See the <a href="https://github.com/${REPO}/releases" style="color:var(--blue)">GitHub releases page</a>.`,
@@ -642,6 +658,7 @@
     const releases = data.filter(r => !r.draft);
     const versions = releases.filter(r => /^v?\d+\.\d+/.test(r.tag_name) && !r.prerelease);
     const latest = versions[0];
+    if (!openInitialized && latest) { openReleases.add(latest.tag_name); openInitialized = true; }
 
     // 下載按鈕顯示最新版本與大小
     if (latest) {
@@ -668,13 +685,38 @@
       const title = pickTitle(r.name || r.tag_name);
       const body = pickBody(r.body).trim();
       const showBody = body && body !== title.trim();
-      return `<article class="release">
-        <div class="release-head">${tag}${badge}<h3>${esc(title)}</h3><time>${fmtDate(r.published_at)}</time></div>
-        ${showBody ? `<div class="release-body">${markdown(body)}</div>` : ""}
-        ${isLatest && exe ? `<div class="release-dl"><a class="btn btn-ghost btn-small" href="${esc(exe.browser_download_url)}"><svg><use href="#i-download"/></svg>${t.downloadVer(esc(r.tag_name), fmtSize(exe.size))}</a></div>` : ""}
+      const head = `<div class="release-head">${tag}${badge}<h3>${esc(title)}</h3><time>${fmtDate(r.published_at)}</time></div>`;
+      const dl = isLatest && exe ? `<div class="release-dl"><a class="btn btn-ghost btn-small" href="${esc(exe.browser_download_url)}"><svg><use href="#i-download"/></svg>${t.downloadVer(esc(r.tag_name), fmtSize(exe.size))}</a></div>` : "";
+      if (!showBody && !dl) return `<article class="release">${head}</article>`;
+      // 有內容的公告：標題列可以點，內容像捲簾門一樣展開／收起
+      const open = openReleases.has(r.tag_name);
+      return `<article class="release${open ? " open" : ""}" data-tag="${esc(r.tag_name)}">
+        <button class="release-toggle" type="button" aria-expanded="${open}">
+          ${head}
+          <span class="fold-hint"><span class="fold-label">${open ? t.collapse : t.expand}</span><svg><use href="#i-chevron"/></svg></span>
+        </button>
+        <div class="release-fold"><div class="fold-inner">
+          ${showBody ? `<div class="release-body">${markdown(body)}</div>` : ""}
+          ${dl}
+        </div></div>
       </article>`;
     }).join("");
   }
+
+  // 哪些公告是展開的（預設只展開最新版本；切換語言時保留）
+  const openReleases = new Set();
+  let openInitialized = false;
+  document.getElementById("changelog-list").addEventListener("click", e => {
+    const btn = e.target.closest(".release-toggle");
+    if (!btn) return;
+    const card = btn.closest(".release");
+    const tag = card.dataset.tag;
+    const open = !card.classList.contains("open");
+    card.classList.toggle("open", open);
+    btn.setAttribute("aria-expanded", open);
+    card.querySelector(".fold-label").textContent = open ? T[lang].collapse : T[lang].expand;
+    if (open) openReleases.add(tag); else openReleases.delete(tag);
+  });
 
   applyLang();
   loadReleases();
