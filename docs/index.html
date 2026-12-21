@@ -502,7 +502,7 @@
       downloadVer: (v, size) => `Download ${v} (${size})`,
       empty: "No releases yet.",
       error: `Couldn't load the changelog right now. See the <a href="https://github.com/${REPO}/releases" style="color:var(--blue)">GitHub releases page</a>.`,
-      notesLang: "Release notes are written in Chinese.",
+      notesLang: "Some older release notes are only available in Chinese.",
       dateLocale: "en-US",
       alts: { main: "PROJECT COSTER home screen", quick: "Quick-launch window", home: "Home", engine: "Engine & graphics", mods: "Mods", settings: "Settings" },
       captions: {
@@ -588,6 +588,19 @@
     }
     return html + (inList ? "</ul>" : "");
   }
+  // 中英雙語公告：標題「中文 | English」，內文中文在前、「# English」標題之後是英文
+  const EN_HEADING = /^\s*#{1,3}\s*English\s*$/im;
+  const hasEnglish = r => EN_HEADING.test(r.body || "") || (r.name || "").includes(" | ");
+  function pickTitle(name) {
+    const i = (name || "").indexOf(" | ");
+    if (i < 0) return name;
+    return lang === "en" ? name.slice(i + 3).trim() : name.slice(0, i).trim();
+  }
+  function pickBody(body) {
+    const m = EN_HEADING.exec(body || "");
+    if (!m) return body || "";
+    return (lang === "en" ? body.slice(m.index + m[0].length) : body.slice(0, m.index)).trim();
+  }
   const fmtDate = d => new Date(d).toLocaleDateString(T[lang].dateLocale, { year: "numeric", month: "long", day: "numeric" });
   const fmtSize = b => (b / 1048576).toFixed(1) + " MB";
 
@@ -635,16 +648,18 @@
     const items = releases.filter(r => /^v?\d+\.\d+/.test(r.tag_name) || r.tag_name.startsWith("msg-"))
       .sort((a, b) => new Date(b.published_at) - new Date(a.published_at));
     if (!items.length) { list.innerHTML = `<p class="loading">${t.empty}</p>`; return; }
-    list.innerHTML = (t.notesLang ? `<p class="notes-lang">${t.notesLang}</p>` : "") + items.map(r => {
+    const needNote = lang === "en" && items.some(r => !hasEnglish(r) && (r.body || "").trim() && r.body.trim() !== (r.name || "").trim());
+    list.innerHTML = (needNote ? `<p class="notes-lang">${t.notesLang}</p>` : "") + items.map(r => {
       const isMsg = r.tag_name.startsWith("msg-");
       const isLatest = r === latest;
       const exe = r.assets.find(a => a.name.toLowerCase().endsWith(".exe"));
       const tag = isMsg ? `<span class="tag msg">${t.notice}</span>` : `<span class="tag">${esc(r.tag_name)}</span>`;
       const badge = isLatest ? `<span class="tag latest">${t.latest}</span>` : "";
-      const body = (r.body || "").trim();
-      const showBody = body && body !== (r.name || "").trim();
+      const title = pickTitle(r.name || r.tag_name);
+      const body = pickBody(r.body).trim();
+      const showBody = body && body !== title.trim();
       return `<article class="release">
-        <div class="release-head">${tag}${badge}<h3>${esc(r.name || r.tag_name)}</h3><time>${fmtDate(r.published_at)}</time></div>
+        <div class="release-head">${tag}${badge}<h3>${esc(title)}</h3><time>${fmtDate(r.published_at)}</time></div>
         ${showBody ? `<div class="release-body">${markdown(body)}</div>` : ""}
         ${isLatest && exe ? `<div class="release-dl"><a class="btn btn-ghost btn-small" href="${esc(exe.browser_download_url)}"><svg><use href="#i-download"/></svg>${t.downloadVer(esc(r.tag_name), fmtSize(exe.size))}</a></div>` : ""}
       </article>`;
