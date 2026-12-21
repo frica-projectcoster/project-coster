@@ -38,8 +38,11 @@
   .brand img { width: 30px; height: 30px; }
   nav .links { display: flex; gap: 22px; margin-left: auto; color: var(--muted); font-size: 15px; }
   nav .links a:hover { color: var(--text); }
-  .lang-btn { margin-left: 4px; padding: 8px 13px; border-radius: 10px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.05);
+  .lang-btn { white-space: nowrap; margin-left: 4px; padding: 8px 13px; border-radius: 10px; border: 1px solid rgba(255,255,255,.14); background: rgba(255,255,255,.05);
     color: var(--text); font: 700 13.5px var(--font); cursor: pointer; letter-spacing: .02em; }
+  .nav-discord { display: inline-flex; align-items: center; gap: 7px; margin-left: 6px; padding: 8px 12px; border-radius: 10px; color: var(--muted); font-size: 14.5px; }
+  .nav-discord:hover { color: var(--text); background: rgba(255,255,255,.06); }
+  .nav-discord svg { width: 18px; height: 18px; }
   .lang-btn:hover { background: rgba(255,255,255,.1); border-color: rgba(74,139,245,.5); }
   .notes-lang { color: var(--muted); font-size: 13.5px; margin: 0 0 14px; }
   .btn { display: inline-flex; align-items: center; gap: 10px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: transform .15s, background .15s, box-shadow .15s; border: 0; font-family: inherit; }
@@ -142,7 +145,8 @@
     .hero-shots { margin: 10px 0 30px 8%; }
     .features, .steps { grid-template-columns: 1fr 1fr; }
     nav .links { display: none; }
-    .lang-btn { margin-left: auto; }
+    .nav-discord { margin-left: auto; }
+    .nav-discord span { display: none; }
     nav .btn-small { margin-left: 8px; }
   }
   @media (max-width: 600px) {
@@ -155,6 +159,7 @@
 <body>
 
 <svg width="0" height="0" style="position:absolute">
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h.01M12 11h.01M15 11h.01"/></symbol>
   <symbol id="i-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
 </svg>
 
@@ -168,6 +173,7 @@
       <a href="#changelog">更新紀錄</a>
       <a href="#faq">常見問題</a>
     </div>
+    <a class="nav-discord" href="https://discord.gg/U2VEP2qXxc" target="_blank" rel="noopener" title="Discord"><svg><use href="#i-chat"/></svg><span>Discord</span></a>
     <button class="lang-btn" id="lang-btn" type="button" aria-label="Switch language">EN</button>
     <a class="btn btn-primary btn-small dl-link" href="https://github.com/frica-projectcoster/project-coster/releases/latest/download/PROJECT.COSTER.exe">
       <svg><use href="#i-download"/></svg><span class="i18n">下載</span>
@@ -360,9 +366,12 @@
       <img src="assets/logo-mark.png" alt="">
       <h2>準備好了嗎？</h2>
       <p>下載 PROJECT COSTER，給你的 Roblox 一點升級。</p>
-      <a class="btn btn-primary dl-link" href="https://github.com/frica-projectcoster/project-coster/releases/latest/download/PROJECT.COSTER.exe">
-        <svg><use href="#i-download"/></svg><span class="dl-label">免費下載</span>
-      </a>
+      <div class="cta" style="justify-content:center">
+        <a class="btn btn-primary dl-link" href="https://github.com/frica-projectcoster/project-coster/releases/latest/download/PROJECT.COSTER.exe">
+          <svg><use href="#i-download"/></svg><span class="dl-label">免費下載</span>
+        </a>
+        <a class="btn btn-ghost" href="https://discord.gg/U2VEP2qXxc" target="_blank" rel="noopener"><svg><use href="#i-chat"/></svg><span class="i18n">加入 Discord</span></a>
+      </div>
       <div class="cta-note"><span class="dl-meta">Windows 10 / 11 · 免安裝，下載後直接開啟</span></div>
     </div>
   </div>
@@ -371,7 +380,7 @@
 <footer>
   <div class="wrap">
     <div>© 2026 PROJECT COSTER · PROJECT COSTER 是獨立的第三方工具，與 Roblox Corporation 沒有任何關係。Roblox 是 Roblox Corporation 的商標。</div>
-    <div><a href="https://github.com/frica-projectcoster/project-coster/releases">所有版本</a></div>
+    <div style="display:flex;gap:18px"><a href="https://discord.gg/U2VEP2qXxc" target="_blank" rel="noopener">Discord</a><a href="https://github.com/frica-projectcoster/project-coster/releases">所有版本</a></div>
   </div>
 </footer>
 
@@ -468,6 +477,7 @@
     "© 2026 PROJECT COSTER · PROJECT COSTER 是獨立的第三方工具，與 Roblox Corporation 沒有任何關係。Roblox 是 Roblox Corporation 的商標。":
       "© 2026 PROJECT COSTER · PROJECT COSTER is an independent third-party tool and is not affiliated with Roblox Corporation. Roblox is a trademark of Roblox Corporation.",
     "所有版本": "All releases",
+    "加入 Discord": "Join our Discord",
   };
 
   // 動態產生的文字
@@ -517,7 +527,7 @@
   };
 
   const I18N_SELECTOR = [
-    "nav .links a", ".i18n", ".ver-badge", "h1", ".lead", ".cta .btn-ghost", ".eyebrow", ".section-head h2", ".section-head p",
+    "nav .links a", ".i18n", ".ver-badge", "h1", ".lead", ".hero .cta .btn-ghost", ".eyebrow", ".section-head h2", ".section-head p",
     ".feature h3", ".feature p", ".tab", ".step h3", ".step p", "summary", "details p", ".download-band h2", ".download-band p",
     "footer .wrap > div:first-child", "footer a", "#changelog-list .loading",
   ].join(",");
