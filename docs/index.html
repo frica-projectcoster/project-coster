@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PROJECT COSTER — 免費 Roblox 啟動器 | Free Roblox Launcher</title>
-<meta name="description" content="PROJECT COSTER 是免費的 Windows Roblox 啟動器：FPS 解鎖、畫質調整、模組、天空盒、多開、多帳號，一鍵啟動。A free Roblox launcher for Windows with FPS unlocker, graphics settings, mods and multiple accounts.">
+<meta name="description" content="PROJECT COSTER 是免費的 Windows Roblox 啟動器：虛擬人偶、商店 3D 試穿、FPS 解鎖、畫質調整、模組、多開、多帳號，一鍵啟動。A free Roblox launcher for Windows with avatar editor, 3D shop try-on, FPS unlocker, mods and multiple accounts.">
 <meta name="keywords" content="PROJECT COSTER, project coster, Roblox 啟動器, Roblox launcher, Roblox FPS 解鎖, Roblox FPS unlocker, Roblox 多開, Roblox multi instance, Roblox 模組, Roblox mods, Roblox 多帳號">
 <meta name="robots" content="index, follow">
 <link rel="canonical" href="https://frica-projectcoster.github.io/project-coster/">
@@ -15,8 +15,8 @@
 <meta property="og:site_name" content="PROJECT COSTER">
 <meta property="og:url" content="https://frica-projectcoster.github.io/project-coster/">
 <meta property="og:title" content="PROJECT COSTER — 免費 Roblox 啟動器">
-<meta property="og:description" content="FPS 解鎖、畫質調整、模組、天空盒、多開、多帳號，一鍵啟動。">
-<meta property="og:image" content="https://frica-projectcoster.github.io/project-coster/assets/shot-home.png?v=3">
+<meta property="og:description" content="虛擬人偶、商店 3D 試穿、FPS 解鎖、畫質調整、模組、多開、多帳號，一鍵啟動。">
+<meta property="og:image" content="https://frica-projectcoster.github.io/project-coster/assets/shot-home.png?v=4">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="assets/favicon.ico" sizes="any"><link rel="icon" href="/icon-96.png" type="image/png" sizes="96x96"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/icon-192.png">
 <script type="application/ld+json">
@@ -25,7 +25,7 @@
   "@type": "SoftwareApplication",
   "name": "PROJECT COSTER",
   "alternateName": ["Project Coster", "PROJECT COSTER Roblox 啟動器"],
-  "description": "免費的 Windows Roblox 啟動器：FPS 解鎖、畫質調整、模組、天空盒、多開、多帳號。A free Roblox launcher for Windows.",
+  "description": "免費的 Windows Roblox 啟動器：虛擬人偶、商店 3D 試穿、FPS 解鎖、畫質調整、模組、多開、多帳號。A free Roblox launcher for Windows.",
   "applicationCategory": "GameApplication",
   "operatingSystem": "Windows 10, Windows 11",
   "url": "https://frica-projectcoster.github.io/project-coster/",
@@ -46,13 +46,18 @@
     --muted: #8d929b;
     --blue: #4a8bf5;
     --blue2: #2f6fe0;
+    --blue3: #6aa2ff;
+    --blue-rgb: 74,139,245;
+    --blue-soft: #a0c1ff;
+    --title-from: #7fb0ff;
+    --title-to: var(--green);
     --green: #22b47a;
     --radius: 16px;
     --font: "Segoe UI Variable Text", "Segoe UI", "Microsoft JhengHei UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", system-ui, sans-serif;
     --display: "Segoe UI Variable Display", "Segoe UI", "Microsoft JhengHei UI", system-ui, sans-serif;
   }
   * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
   body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.65 var(--font); -webkit-font-smoothing: antialiased; }
   a { color: inherit; text-decoration: none; }
   img { display: block; max-width: 100%; height: auto; }
@@ -70,11 +75,11 @@
   .nav-discord { display: inline-flex; align-items: center; gap: 7px; margin-left: 6px; padding: 8px 12px; border-radius: 10px; color: var(--muted); font-size: 14.5px; }
   .nav-discord:hover { color: var(--text); background: rgba(255,255,255,.06); }
   .nav-discord svg { width: 18px; height: 18px; }
-  .lang-btn:hover { background: rgba(255,255,255,.1); border-color: rgba(74,139,245,.5); }
+  .lang-btn:hover { background: rgba(255,255,255,.1); border-color: rgba(var(--blue-rgb),.5); }
   .notes-lang { color: var(--muted); font-size: 13.5px; margin: 0 0 14px; }
   .btn { white-space: nowrap; display: inline-flex; align-items: center; gap: 10px; border-radius: 12px; font-weight: 600; cursor: pointer; transition: transform .15s, background .15s, box-shadow .15s; border: 0; font-family: inherit; }
-  .btn-primary { background: linear-gradient(135deg, #6aa2ff, var(--blue2)); color: #fff; padding: 15px 26px; font-size: 17px; box-shadow: 0 10px 30px -10px rgba(74,139,245,.7); }
-  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px -10px rgba(74,139,245,.85); }
+  .btn-primary { background: linear-gradient(135deg, var(--blue3), var(--blue2)); color: #fff; padding: 15px 26px; font-size: 17px; box-shadow: 0 10px 30px -10px rgba(var(--blue-rgb),.7); }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 14px 34px -10px rgba(var(--blue-rgb),.85); }
   .btn-small { padding: 9px 16px; font-size: 14px; }
   .btn-ghost { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); color: var(--text); padding: 14px 22px; font-size: 16px; }
   .btn-ghost:hover { background: rgba(255,255,255,.1); }
@@ -83,18 +88,18 @@
   /* ---------- 首屏 ---------- */
   header.hero { position: relative; overflow: hidden; padding: 84px 0 40px; }
   .hero::before { content: ""; position: absolute; inset: -30% -10% auto; height: 120%; background:
-      radial-gradient(600px 400px at 20% 30%, rgba(74,139,245,.22), transparent 70%),
+      radial-gradient(600px 400px at 20% 30%, rgba(var(--blue-rgb),.22), transparent 70%),
       radial-gradient(500px 360px at 85% 10%, rgba(34,180,122,.14), transparent 70%); pointer-events: none; }
   .hero .wrap { position: relative; display: grid; grid-template-columns: 1.05fr 1fr; gap: 48px; align-items: center; }
   .badge { display: inline-flex; align-items: center; gap: 8px; padding: 5px 12px; border-radius: 999px; font-size: 13px; font-weight: 600;
-    background: rgba(74,139,245,.12); color: #8fb7ff; border: 1px solid rgba(74,139,245,.3); }
+    background: rgba(var(--blue-rgb),.12); color: var(--blue-soft); border: 1px solid rgba(var(--blue-rgb),.3); }
   .badge .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
   h1 { font: 800 clamp(40px, 6vw, 68px)/1.04 var(--display); margin: 18px 0 18px; letter-spacing: -.01em; }
-  h1 .accent { background: linear-gradient(120deg, #7fb0ff, var(--blue) 45%, var(--green)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  h1 .accent { background: linear-gradient(120deg, var(--title-from), var(--blue) 45%, var(--title-to)); -webkit-background-clip: text; background-clip: text; color: transparent; }
   .lead { color: #c4c8cf; font-size: 19px; max-width: 34em; margin: 0 0 30px; }
   .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
   .cta-note { color: var(--muted); font-size: 13.5px; margin-top: 14px; }
-  .hero-shots { position: relative; aspect-ratio: 1138 / 760; }
+  .hero-shots { position: relative; aspect-ratio: 1200 / 800; }
   .hero-shots .main { position: absolute; inset: 0 0 auto 0; border-radius: 14px; box-shadow: 0 30px 80px -20px rgba(0,0,0,.8); border: 1px solid rgba(255,255,255,.08); }
   .hero-shots .quick { position: absolute; width: 50%; left: -9%; bottom: -4%; border-radius: 14px; box-shadow: 0 24px 60px -10px rgba(0,0,0,.85); border: 1px solid rgba(255,255,255,.12); }
 
@@ -107,8 +112,8 @@
 
   .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
   .feature { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px; transition: border-color .2s, transform .2s; }
-  .feature:hover { border-color: rgba(74,139,245,.45); transform: translateY(-2px); }
-  .feature .icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: rgba(74,139,245,.12); color: var(--blue); margin-bottom: 16px; }
+  .feature:hover { border-color: rgba(var(--blue-rgb),.45); transform: translateY(-2px); }
+  .feature .icon { width: 42px; height: 42px; border-radius: 12px; display: grid; place-items: center; background: rgba(var(--blue-rgb),.12); color: var(--blue); margin-bottom: 16px; }
   .feature .icon svg { width: 22px; height: 22px; }
   .feature h3 { margin: 0 0 6px; font-size: 18px; }
   .feature p { margin: 0; color: var(--muted); font-size: 15px; }
@@ -116,7 +121,7 @@
   /* ---------- 截圖 ---------- */
   .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 22px; }
   .tab { padding: 9px 18px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--muted); font: 600 14.5px var(--font); cursor: pointer; }
-  .tab[aria-selected="true"] { background: rgba(74,139,245,.15); border-color: rgba(74,139,245,.5); color: #a9c8ff; }
+  .tab[aria-selected="true"] { background: rgba(var(--blue-rgb),.15); border-color: rgba(var(--blue-rgb),.5); color: var(--blue-soft); }
   .shot-frame { background: var(--bg2); border: 1px solid var(--line); border-radius: 20px; padding: clamp(14px, 3vw, 34px); display: grid; place-items: center; min-height: 300px; }
   .shot-frame img { border-radius: 10px; box-shadow: 0 24px 60px -20px rgba(0,0,0,.8); width: auto; max-height: 640px; }
   .shot-frame img[hidden] { display: none; }
@@ -148,8 +153,8 @@
   .release-fold .fold-inner > :first-child { margin-top: 14px; }
   .release .fold-inner { opacity: 0; transform: translateY(-8px); transition: opacity .35s ease, transform .45s ease; }
   .release.open .fold-inner { opacity: 1; transform: none; transition-delay: .08s; }
-  .release:has(.release-toggle:hover) { border-color: rgba(74,139,245,.35); }
-  .tag { padding: 3px 11px; border-radius: 8px; background: rgba(74,139,245,.14); color: #8fb7ff; font-weight: 700; font-size: 13px; }
+  .release:has(.release-toggle:hover) { border-color: rgba(var(--blue-rgb),.35); }
+  .tag { padding: 3px 11px; border-radius: 8px; background: rgba(var(--blue-rgb),.14); color: var(--blue-soft); font-weight: 700; font-size: 13px; }
   .tag.latest { background: var(--green); color: #06130d; }
   .tag.msg { background: rgba(255,255,255,.08); color: var(--text); }
   .release-head h3 { margin: 0; font-size: 20px; }
@@ -165,7 +170,7 @@
   /* ---------- 常見問題 ---------- */
   .faq { display: grid; gap: 10px; max-width: 860px; }
   details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 4px 22px; }
-  details[open] { border-color: rgba(74,139,245,.4); }
+  details[open] { border-color: rgba(var(--blue-rgb),.4); }
   summary { cursor: pointer; padding: 16px 0; font-weight: 600; font-size: 16.5px; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
   summary::-webkit-details-marker { display: none; }
   summary::after { content: "+"; color: var(--blue); font-size: 22px; line-height: 1; }
@@ -173,7 +178,7 @@
   details p { margin: 0 0 18px; color: #c4c8cf; }
 
   /* ---------- 下載區 ---------- */
-  .download-band { text-align: center; background: linear-gradient(135deg, rgba(74,139,245,.16), rgba(34,180,122,.1)); border: 1px solid rgba(74,139,245,.25); border-radius: 24px; padding: 56px 24px; }
+  .download-band { text-align: center; background: linear-gradient(135deg, rgba(var(--blue-rgb),.16), rgba(34,180,122,.1)); border: 1px solid rgba(var(--blue-rgb),.25); border-radius: 24px; padding: 56px 24px; }
   .download-band img { width: 72px; height: 72px; margin: 0 auto 16px; }
   .download-band h2 { margin-top: 0; }
   .download-band p { color: #c4c8cf; margin: 0 auto 26px; max-width: 34em; }
@@ -181,6 +186,51 @@
   footer { border-top: 1px solid var(--line); padding: 34px 0 50px; color: var(--muted); font-size: 14px; }
   footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
   footer a:hover { color: var(--text); }
+
+
+  /* ---------- 新功能標籤 ---------- */
+  .feature { position: relative; }
+  .new { position: absolute; top: 22px; right: 22px; padding: 2px 9px; border-radius: 7px; font-size: 12px; font-weight: 700; background: rgba(var(--blue-rgb),.14); color: var(--blue-soft); }
+
+  /* ---------- 聖誕節外觀（12/1 到 1/2 自動開啟，跟啟動器一樣；網址加 ?xmas=1 或 ?xmas=0 可以預覽） ---------- */
+  .xmas-only { display: none !important; }
+  html.xmas .xmas-only { display: revert !important; }
+  html.xmas .badge.xmas-only { display: inline-flex !important; }
+  html.xmas {
+    --blue: #ea5a64; --blue2: #b92a37; --blue3: #dc4854; --blue-rgb: 226,72,84; --blue-soft: #ffa9af; --title-from: #ffb0a8; --title-to: #ffd27a;
+  }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge.gift { background: rgba(34,180,122,.13); color: #7fe0b5; border-color: rgba(34,180,122,.35); }
+
+  /* 燈串：掛在導覽列下緣，兩組燈泡輪流變亮 */
+  html.xmas nav::before, html.xmas nav::after { content: ""; position: absolute; left: 0; right: 0; top: 100%; height: 26px; pointer-events: none; background-repeat: repeat-x; background-size: 112px 26px; }
+  html.xmas nav::before { background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='26'%3E%3Cpath d='M0 0Q56 18 112 0' fill='none' stroke='%232f4a3c' stroke-width='1.5'/%3E%3Cg opacity='.5'%3E%3Cellipse cx='14' cy='9' rx='2.8' ry='3.8' fill='%23ff5b5b'/%3E%3Cellipse cx='42' cy='14' rx='2.8' ry='3.8' fill='%23ffc94a'/%3E%3Cellipse cx='70' cy='14' rx='2.8' ry='3.8' fill='%234fd086'/%3E%3Cellipse cx='98' cy='9' rx='2.8' ry='3.8' fill='%236fc3ff'/%3E%3C/g%3E%3C/svg%3E"); }
+  html.xmas nav::after { animation: twinkle 1.8s steps(1) infinite; background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='26'%3E%3Cg opacity='.25'%3E%3Ccircle cx='14' cy='9' r='7' fill='%23ff5b5b'/%3E%3Ccircle cx='70' cy='14' r='7' fill='%234fd086'/%3E%3C/g%3E%3Cellipse cx='14' cy='9' rx='2.8' ry='3.8' fill='%23ff5b5b'/%3E%3Cellipse cx='70' cy='14' rx='2.8' ry='3.8' fill='%234fd086'/%3E%3C/svg%3E"); }
+  @keyframes twinkle { 50%, 100% { background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='112' height='26'%3E%3Cg opacity='.25'%3E%3Ccircle cx='42' cy='14' r='7' fill='%23ffc94a'/%3E%3Ccircle cx='98' cy='9' r='7' fill='%236fc3ff'/%3E%3C/g%3E%3Cellipse cx='42' cy='14' rx='2.8' ry='3.8' fill='%23ffc94a'/%3E%3Cellipse cx='98' cy='9' rx='2.8' ry='3.8' fill='%236fc3ff'/%3E%3C/svg%3E"); } }
+
+  .brand { position: relative; }
+  .brand .hat { position: absolute; left: -9px; top: -11px; width: 26px; height: 21px; transform: rotate(-14deg); }
+
+  /* 飄雪與積雪：不擋滑鼠、不佔版面 */
+  canvas.snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  .hero .btn-primary, .download-band .btn-primary { position: relative; }
+  html.xmas .hero .btn-primary::before, html.xmas .download-band .btn-primary::before { content: ""; position: absolute; left: 0; right: 0; top: -3px; height: 15px; pointer-events: none; background: center / 100% 100% no-repeat
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 15' preserveAspectRatio='none'%3E%3Cpath d='M0 13Q0 2 12 1Q60 -1 120 1T228 1Q240 2 240 13Q236 7 226 8T206 12T184 6T160 9T138 13T112 6T88 9T64 12T40 6T18 10T0 13Z' fill='%23f3f8ff'/%3E%3C/svg%3E"); }
+
+  .feature.xmas-card { grid-column: 1 / -1; min-height: 210px; padding: 30px; border-color: rgba(var(--blue-rgb),.35); overflow: hidden;
+    background: linear-gradient(90deg, #17181d 44%, rgba(23,24,29,.35) 62%, rgba(23,24,29,0) 78%), url("assets/xmas-night.png") right 42% / auto 190% no-repeat #17181d; image-rendering: pixelated; }
+  .feature.xmas-card p { max-width: 30em; color: #c4c8cf; }
+  .download-band { position: relative; overflow: hidden; }
+  .download-band > :not(canvas) { position: relative; }
+  .download-band .merry { font: 700 17px/1.4 var(--display); color: #ffd27a; margin: 0 auto 6px; }
+  html.xmas .download-band { background: linear-gradient(135deg, rgba(216,58,70,.22), rgba(34,180,122,.16)); }
+  @media (max-width: 700px) {
+    .feature.xmas-card { padding-bottom: 170px; background: linear-gradient(180deg, #17181d 45%, rgba(23,24,29,0) 75%), url("assets/xmas-night.png") 88% 100% / auto 190px no-repeat #17181d; }
+  }
+  @media (prefers-reduced-motion: reduce) { html.xmas nav::after { animation: none; } }
 
   @media (max-width: 900px) {
     .hero .wrap { grid-template-columns: 1fr; }
@@ -192,11 +242,22 @@
     nav .btn-small { margin-left: 8px; }
   }
   @media (max-width: 600px) {
+    nav .wrap { gap: 8px; }
+    nav .btn-small { margin-left: auto; }
+    .nav-discord { padding: 8px; }
     .features, .steps { grid-template-columns: 1fr; }
     section { padding: 64px 0; }
     .release-head time { margin-left: 0; width: 100%; }
   }
 </style>
+<script>
+  // 聖誕節外觀：12/1 到 1/2 自動開啟（在畫面出現前就決定，才不會閃一下）
+  (() => {
+    const d = new Date(), q = new URLSearchParams(location.search).get("xmas");
+    const on = q === "1" || (q !== "0" && (d.getMonth() === 11 || (d.getMonth() === 0 && d.getDate() <= 2)));
+    document.documentElement.classList.toggle("xmas", on);
+  })();
+</script>
 </head>
 <body>
 
@@ -208,7 +269,7 @@
 
 <nav>
   <div class="wrap">
-    <a class="brand" href="#"><img src="assets/logo-mark.png" alt="PROJECT COSTER logo">PROJECT COSTER</a>
+    <a class="brand" href="#"><img src="assets/logo-mark.png" alt="PROJECT COSTER logo"><svg class="hat xmas-only" viewBox="0 0 40 32" aria-hidden="true"><path d="M5,24 C7,11 16,2 27,4 C33,5 36,10 37,17 C33,13 30,13 29,15 C31,18 32,21 32,24 Z" fill="#d83a46"/><rect x="2" y="22" width="33" height="8" rx="4" fill="#f8faff"/><circle cx="36.5" cy="18.5" r="3.5" fill="#f8faff"/></svg>PROJECT COSTER</a>
     <div class="links">
       <a href="#features">功能</a>
       <a href="#screens">畫面</a>
@@ -227,9 +288,9 @@
 <header class="hero">
   <div class="wrap">
     <div>
-      <span class="badge"><span class="dot"></span><span class="ver-badge">Alpha 測試版</span></span>
+      <div class="badges"><span class="badge gift xmas-only i18n">🎄 聖誕節更新登場</span><span class="badge"><span class="dot"></span><span class="ver-badge">BETA 測試版</span></span></div>
       <h1>讓 Roblox<br><span class="accent">照你的方式玩</span></h1>
-      <p class="lead">PROJECT COSTER 是免費的 Windows Roblox 啟動器。解鎖 FPS、調整畫質、換天空和音效、同時開好幾個 Roblox，全部一鍵完成，不用自己改檔案。</p>
+      <p class="lead">PROJECT COSTER 是免費的 Windows Roblox 啟動器。換虛擬人偶、逛商店 3D 試穿、解鎖 FPS、換天空和音效、同時開好幾個 Roblox，全部在同一個啟動器完成。</p>
       <div class="cta">
         <a class="btn btn-primary dl-link" href="https://github.com/frica-projectcoster/project-coster/releases/latest/download/PROJECT.COSTER.exe">
           <svg><use href="#i-download"/></svg><span class="dl-label">免費下載</span>
@@ -239,8 +300,8 @@
       <div class="cta-note"><span class="dl-meta">Windows 10 / 11 · 免安裝，下載後直接開啟</span></div>
     </div>
     <div class="hero-shots">
-      <img class="main" src="assets/shot-home.png?v=3" alt="PROJECT COSTER 主畫面" width="1138" height="738">
-      <img class="quick" src="assets/shot-quick.png?v=3" alt="快速啟動視窗" width="436" height="290">
+      <img class="main" src="assets/shot-home.png?v=4" alt="PROJECT COSTER 主畫面" width="1200" height="780">
+      <img class="quick" src="assets/shot-quick.png?v=4" alt="快速啟動視窗" width="436" height="288">
     </div>
   </div>
 </header>
@@ -253,6 +314,29 @@
       <p>每次啟動前自動檢查 Roblox 更新、套用你的設定，Roblox 更新後設定也不會消失。</p>
     </div>
     <div class="features">
+      <div class="feature xmas-card xmas-only">
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20M3.3 7l17.4 10M20.7 7 3.3 17"/><path d="m9 4 3 3 3-3M9 20l3-3 3 3"/></svg></div>
+        <h3>聖誕節外觀</h3>
+        <p>啟動器會飄雪、掛上燈串，換上雪夜背景和聖誕紅。12/1 到 1/2 自動開啟，也可以在設定裡關掉。</p>
+      </div>
+      <div class="feature">
+        <span class="new i18n">新功能</span>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="4"/><path d="M5 21v-2a5 5 0 0 1 5-5h4a5 5 0 0 1 5 5v2"/></svg></div>
+        <h3>虛擬人偶</h3>
+        <p>直接在啟動器換服裝、配件、膚色和體型，用可以旋轉的 3D 預覽先看效果，按下套用才會改變你的人偶。</p>
+      </div>
+      <div class="feature">
+        <span class="new i18n">新功能</span>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8h12l1 13H5z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg></div>
+        <h3>商店與 3D 試穿</h3>
+        <p>瀏覽和搜尋 Roblox 商店，先看商品穿在自己人偶上的樣子，再決定要不要買。購買功能還在 BETA。</p>
+      </div>
+      <div class="feature">
+        <span class="new i18n">新功能</span>
+        <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>最近遊玩</h3>
+        <p>用啟動器玩過的遊戲會自動記錄在首頁，之後一鍵就能再加入。</p>
+      </div>
       <div class="feature">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
         <h3>FPS 解鎖</h3>
@@ -276,7 +360,7 @@
       <div class="feature">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="13" height="10" rx="2"/><rect x="9" y="11" width="13" height="10" rx="2"/></svg></div>
         <h3>多開 Roblox</h3>
-        <p>同時開好幾個 Roblox 視窗，搭配多帳號一起掛機或組隊。</p>
+        <p>在首頁選好幾個帳號，一次開啟多個 Roblox 視窗，一起掛機或組隊。</p>
       </div>
       <div class="feature">
         <div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
@@ -312,16 +396,18 @@
     <div class="tabs" role="tablist">
       <button class="tab" role="tab" aria-selected="true" data-shot="quick">快速啟動</button>
       <button class="tab" role="tab" aria-selected="false" data-shot="home">首頁</button>
+      <button class="tab" role="tab" aria-selected="false" data-shot="shop">商店</button>
       <button class="tab" role="tab" aria-selected="false" data-shot="engine">引擎與畫質</button>
       <button class="tab" role="tab" aria-selected="false" data-shot="mods">模組</button>
       <button class="tab" role="tab" aria-selected="false" data-shot="settings">設定</button>
     </div>
     <div class="shot-frame">
-      <img data-shot="quick" src="assets/shot-quick.png?v=3" alt="快速啟動視窗" width="436" height="290">
-      <img data-shot="home" src="assets/shot-home.png?v=3" alt="首頁" width="1138" height="738" hidden>
-      <img data-shot="engine" src="assets/shot-engine.png?v=3" alt="引擎與畫質" width="1138" height="738" hidden>
-      <img data-shot="mods" src="assets/shot-mods.png?v=3" alt="模組" width="1138" height="738" hidden>
-      <img data-shot="settings" src="assets/shot-settings.png?v=3" alt="設定" width="1138" height="738" hidden>
+      <img data-shot="quick" src="assets/shot-quick.png?v=4" alt="快速啟動視窗" width="436" height="288">
+      <img data-shot="home" src="assets/shot-home.png?v=4" alt="首頁" width="1200" height="780" hidden>
+      <img data-shot="shop" src="assets/shot-shop.png?v=4" alt="商店" width="1200" height="780" hidden>
+      <img data-shot="engine" src="assets/shot-engine.png?v=4" alt="引擎與畫質" width="1200" height="780" hidden>
+      <img data-shot="mods" src="assets/shot-mods.png?v=4" alt="模組" width="1200" height="780" hidden>
+      <img data-shot="settings" src="assets/shot-settings.png?v=4" alt="設定" width="1200" height="780" hidden>
     </div>
     <div class="shot-caption" id="shot-caption">打開就能一鍵啟動，下拉選單可以切換帳號、加入上次的遊戲。</div>
   </div>
@@ -376,8 +462,8 @@
         <p>完全免費，沒有廣告。</p>
       </details>
       <details>
-        <summary>為什麼叫 Alpha 測試版？</summary>
-        <p>PROJECT COSTER 剛推出，功能還在持續調整，可能會遇到不穩定的地方。有新版本時啟動器會通知你，按一下就能更新。</p>
+        <summary>為什麼有 BETA 標籤？</summary>
+        <p>3.1.0 換上了全新介面和很多新功能，還在持續調整，可能會遇到不穩定的地方。有新版本時啟動器會通知你，按一下就能更新。</p>
       </details>
       <details>
         <summary>我的 Roblox 帳號安全嗎？</summary>
@@ -407,6 +493,7 @@
   <div class="wrap">
     <div class="download-band">
       <img src="assets/logo-mark.png" alt="">
+      <p class="merry xmas-only i18n">🎄 聖誕快樂！</p>
       <h2>準備好了嗎？</h2>
       <p>下載 PROJECT COSTER，給你的 Roblox 一點升級。</p>
       <div class="cta" style="justify-content:center">
@@ -439,10 +526,26 @@
     "更新紀錄": "Changelog",
     "常見問題": "FAQ",
     "下載": "Download",
-    "Alpha 測試版": "Alpha",
+    "BETA 測試版": "BETA",
+    "🎄 聖誕節更新登場": "🎄 The Christmas update is here",
+    "🎄 聖誕快樂！": "🎄 Merry Christmas!",
+    "新功能": "New",
+    "商店": "Shop",
+    "聖誕節外觀": "Christmas look",
+    "啟動器會飄雪、掛上燈串，換上雪夜背景和聖誕紅。12/1 到 1/2 自動開啟，也可以在設定裡關掉。":
+      "Falling snow, string lights, a snowy night background and Christmas red in the launcher. It turns on automatically from Dec 1 to Jan 2, and you can turn it off in Settings.",
+    "虛擬人偶": "Avatar",
+    "直接在啟動器換服裝、配件、膚色和體型，用可以旋轉的 3D 預覽先看效果，按下套用才會改變你的人偶。":
+      "Change outfits, accessories, skin color and body shape right in the launcher. Check the look in a 3D preview you can rotate — your avatar only changes when you apply it.",
+    "商店與 3D 試穿": "Shop & 3D try-on",
+    "瀏覽和搜尋 Roblox 商店，先看商品穿在自己人偶上的樣子，再決定要不要買。購買功能還在 BETA。":
+      "Browse and search the Roblox shop, and see items on your own avatar before you decide to buy. Buying is still in BETA.",
+    "最近遊玩": "Recently played",
+    "用啟動器玩過的遊戲會自動記錄在首頁，之後一鍵就能再加入。":
+      "Games you play through the launcher are saved on Home, so you can jump back in with one click.",
     '讓 Roblox<br><span class="accent">照你的方式玩</span>': 'Play Roblox<br><span class="accent">your way</span>',
-    "PROJECT COSTER 是免費的 Windows Roblox 啟動器。解鎖 FPS、調整畫質、換天空和音效、同時開好幾個 Roblox，全部一鍵完成，不用自己改檔案。":
-      "PROJECT COSTER is a free Roblox launcher for Windows. Unlock FPS, tweak graphics, swap the sky and sounds, run multiple Roblox windows — all in one click, no file editing required.",
+    "PROJECT COSTER 是免費的 Windows Roblox 啟動器。換虛擬人偶、逛商店 3D 試穿、解鎖 FPS、換天空和音效、同時開好幾個 Roblox，全部在同一個啟動器完成。":
+      "PROJECT COSTER is a free Roblox launcher for Windows. Change your avatar, try on shop items in 3D, unlock FPS, swap the sky and sounds, and run multiple Roblox windows — all in one launcher.",
     "看更新紀錄": "See what's new",
     "官方啟動器沒有的，這裡都有": "Everything the official launcher doesn't do",
     "每次啟動前自動檢查 Roblox 更新、套用你的設定，Roblox 更新後設定也不會消失。":
@@ -460,8 +563,8 @@
     "裡面就是 Roblox 的原始檔，改哪個就套用哪個；死亡音效、游標、字體也能一鍵換。刪掉就恢復原狀。":
       "It contains the original Roblox files — whatever you change gets applied. Death sound, cursor and font are one click away. Delete a file to restore it.",
     "多開 Roblox": "Multi-instance",
-    "同時開好幾個 Roblox 視窗，搭配多帳號一起掛機或組隊。":
-      "Run several Roblox windows at once — great with multiple accounts for AFK or teaming up.",
+    "在首頁選好幾個帳號，一次開啟多個 Roblox 視窗，一起掛機或組隊。":
+      "Pick several accounts on Home and open a Roblox window for each — great for AFK or teaming up.",
     "多帳號切換": "Multiple accounts",
     "用 Roblox 官方登入頁加入帳號，啟動時選要用哪一個。登入資訊以 Windows 加密只存在你的電腦。":
       "Add accounts through the official Roblox login page and pick one when you launch. Login data is encrypted with Windows and stays on your PC.",
@@ -498,9 +601,9 @@
     "正在讀取更新紀錄…": "Loading changelog…",
     "要錢嗎？": "Does it cost anything?",
     "完全免費，沒有廣告。": "It's completely free, with no ads.",
-    "為什麼叫 Alpha 測試版？": "Why is it called Alpha?",
-    "PROJECT COSTER 剛推出，功能還在持續調整，可能會遇到不穩定的地方。有新版本時啟動器會通知你，按一下就能更新。":
-      "PROJECT COSTER has just launched and features are still being refined, so you may run into rough edges. The launcher tells you when a new version is out — one click to update.",
+    "為什麼有 BETA 標籤？": "Why does it say BETA?",
+    "3.1.0 換上了全新介面和很多新功能，還在持續調整，可能會遇到不穩定的地方。有新版本時啟動器會通知你，按一下就能更新。":
+      "3.1.0 brings an all-new interface and many new features that are still being refined, so you may run into rough edges. The launcher tells you when a new version is out — one click to update.",
     "我的 Roblox 帳號安全嗎？": "Is my Roblox account safe?",
     "新增帳號時使用的是 Roblox 官方登入頁，密碼由你自己輸入，PROJECT COSTER 不會看到也不會儲存你的密碼。登入後的憑證以 Windows 加密存在你的電腦上，只會傳送給 roblox.com，匯出設定時也不會包含帳號資料。":
       "Accounts are added through the official Roblox login page — you type your password yourself, and PROJECT COSTER never sees or stores it. The login token is encrypted with Windows, stored on your PC, sent only to roblox.com, and never included when you export settings.",
@@ -527,7 +630,7 @@
   const T = {
     zh: {
       title: "PROJECT COSTER — 免費 Roblox 啟動器 | Free Roblox Launcher",
-      desc: "PROJECT COSTER 是免費的 Windows Roblox 啟動器：FPS 解鎖、畫質調整、模組、天空盒、多開、多帳號，一鍵啟動。",
+      desc: "PROJECT COSTER 是免費的 Windows Roblox 啟動器：虛擬人偶、商店 3D 試穿、FPS 解鎖、畫質調整、模組、多開、多帳號，一鍵啟動。",
       freeDownload: v => v ? `免費下載 ${v}` : "免費下載",
       meta: size => size ? `Windows 10 / 11 · ${size} · 免安裝，下載後直接開啟` : "Windows 10 / 11 · 免安裝，下載後直接開啟",
       notice: "公告", latest: "最新版本", expand: "展開", collapse: "收起",
@@ -536,19 +639,20 @@
       error: `暫時無法讀取更新紀錄，請到 <a href="https://github.com/${REPO}/releases" style="color:var(--blue)">GitHub 版本頁面</a> 查看。`,
       notesLang: "",
       dateLocale: "zh-TW",
-      alts: { main: "PROJECT COSTER 主畫面", quick: "快速啟動視窗", home: "首頁", engine: "引擎與畫質", mods: "模組", settings: "設定" },
+      alts: { main: "PROJECT COSTER 主畫面", quick: "快速啟動視窗", home: "首頁", shop: "商店", engine: "引擎與畫質", mods: "模組", settings: "設定" },
       captions: {
         quick: "打開就能一鍵啟動，下拉選單可以切換帳號、加入上次的遊戲。",
-        home: "首頁：輸入網址或 Place ID 直接加入遊戲，遊戲中會顯示伺服器資訊。",
+        home: "首頁：虛擬人偶、最新消息、最近遊玩和一鍵啟動都在這裡。",
+        shop: "商店：點一件商品，就能先看穿在自己人偶上的樣子。",
         engine: "引擎與畫質：不用查 FFlag 代碼，用選的就好。",
         mods: "模組：音效、游標、字體、天空盒，或直接修改完整的 Roblox 原始檔。",
-        settings: "設定：主題色、背景圖、多開、預設啟動器等等。",
+        settings: "設定：主題色、背景圖、聖誕節外觀、多開、預設啟動器等等。",
       },
       switchTo: "EN",
     },
     en: {
       title: "PROJECT COSTER — Free Roblox Launcher for Windows",
-      desc: "PROJECT COSTER is a free Roblox launcher for Windows: FPS unlocker, graphics settings, mods, skyboxes, multi-instance and multiple accounts — one click to play.",
+      desc: "PROJECT COSTER is a free Roblox launcher for Windows: avatar editor, 3D shop try-on, FPS unlocker, graphics settings, mods, multi-instance and multiple accounts — one click to play.",
       freeDownload: v => v ? `Free download ${v}` : "Free download",
       meta: size => size ? `Windows 10 / 11 · ${size} · No install — just download and run` : "Windows 10 / 11 · No install — just download and run",
       notice: "Notice", latest: "Latest", expand: "Show", collapse: "Hide",
@@ -557,13 +661,14 @@
       error: `Couldn't load the changelog right now. See the <a href="https://github.com/${REPO}/releases" style="color:var(--blue)">GitHub releases page</a>.`,
       notesLang: "Some older release notes are only available in Chinese.",
       dateLocale: "en-US",
-      alts: { main: "PROJECT COSTER home screen", quick: "Quick-launch window", home: "Home", engine: "Engine & graphics", mods: "Mods", settings: "Settings" },
+      alts: { main: "PROJECT COSTER home screen", quick: "Quick-launch window", home: "Home", shop: "Shop", engine: "Engine & graphics", mods: "Mods", settings: "Settings" },
       captions: {
         quick: "One click to launch. Use the dropdown to switch accounts or rejoin your last game.",
-        home: "Home: paste a game link or Place ID to join directly; server info appears while you play.",
+        home: "Home: your avatar, the latest news, recently played games and one-click launch.",
+        shop: "Shop: click an item to see it on your own avatar first.",
         engine: "Engine & graphics: no FFlag codes to look up — just pick from the options.",
         mods: "Mods: sounds, cursor, font, skybox — or edit the complete original Roblox files.",
-        settings: "Settings: accent color, background image, multi-instance, default launcher and more.",
+        settings: "Settings: accent color, background image, Christmas look, multi-instance, default launcher and more.",
       },
       switchTo: "中文",
     },
@@ -617,7 +722,7 @@
   });
 
   // ---------- 截圖分頁 ----------
-  // 五張截圖一開始就全部載入，切換分頁只是顯示／隱藏
+  // 所有截圖一開始就全部載入，切換分頁只是顯示／隱藏
   document.querySelectorAll(".tab").forEach(tab => tab.addEventListener("click", () => {
     currentShot = tab.dataset.shot;
     document.querySelectorAll(".tab").forEach(t => t.setAttribute("aria-selected", t === tab));
@@ -744,6 +849,37 @@
     card.querySelector(".fold-label").textContent = open ? T[lang].collapse : T[lang].expand;
     if (open) openReleases.add(tag); else openReleases.delete(tag);
   });
+
+  // ---------- 聖誕節外觀 ----------
+  if (document.documentElement.classList.contains("xmas")) {
+    document.querySelectorAll('img[src*="assets/shot-"]').forEach(i => i.src = i.getAttribute("src").replace(".png", "-xmas.png"));
+    if (!matchMedia("(prefers-reduced-motion: reduce)").matches)
+      document.querySelectorAll(".hero, .download-band").forEach(snow);
+  }
+  // 飄雪：每秒 30 格，只有看得到的時候才跑
+  function snow(host) {
+    const c = document.createElement("canvas"), g = c.getContext("2d");
+    c.className = "snow"; c.setAttribute("aria-hidden", "true"); host.prepend(c);
+    let w = 0, h = 0, flakes = [], last = 0, visible = false, raf = 0;
+    const make = () => { const d = Math.floor(Math.random() * 3); return { x: Math.random() * w, y: Math.random() * h, r: 1 + d * .65 + Math.random() * .4, v: 16 + d * 11 + Math.random() * 8, p: Math.random() * 6, a: [.3, .5, .75][d] }; };
+    new ResizeObserver(() => {
+      const s = Math.min(devicePixelRatio || 1, 2); w = host.clientWidth; h = host.clientHeight;
+      c.width = w * s; c.height = h * s; g.setTransform(s, 0, 0, s, 0, 0);
+      flakes = Array.from({ length: Math.min(90, Math.round(w * h / 11000)) }, make);
+    }).observe(host);
+    const frame = now => {
+      raf = visible ? requestAnimationFrame(frame) : 0;
+      if (now - last < 32) return;
+      const dt = Math.min((now - last) / 1000, .1); last = now;
+      g.clearRect(0, 0, w, h);
+      for (const f of flakes) {
+        f.p += dt; f.y += f.v * dt; f.x += Math.sin(f.p * 1.1) * 9 * dt;
+        if (f.y > h + 5) { f.y = -5; f.x = Math.random() * w; }
+        g.fillStyle = `rgba(255,255,255,${f.a})`; g.beginPath(); g.arc(f.x, f.y, f.r, 0, 7); g.fill();
+      }
+    };
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; if (visible && !raf) raf = requestAnimationFrame(frame); }).observe(host);
+  }
 
   applyLang();
   loadReleases();
